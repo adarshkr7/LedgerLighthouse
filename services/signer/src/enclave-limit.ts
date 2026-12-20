@@ -201,4 +201,10 @@ export class RateLimitedKeyStore implements KeyStore {
     this.#check(this.#derive, "derive", this.#limits.derivePerMinute);
     return this.#inner.payer(owner, enrollmentId);
   }
+
+  /** One per decision, so it shares the signatures' allowance. */
+  async policy(): Promise<LocalAccount> {
+    this.#check(this.#derive, "derive", this.#limits.derivePerMinute);
+    return this.#inner.policy();
+  }
 }

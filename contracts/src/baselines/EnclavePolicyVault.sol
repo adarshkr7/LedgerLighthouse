@@ -21,6 +21,11 @@ import {BaselineEscrowVault} from "./BaselineEscrowVault.sol";
 ///     accepted only if that is the current one. An RPC that lies to the enclave about
 ///     reclaims gets its decisions refused, never honoured.
 ///
+/// This protects the loss bound, not the secrecy of the limits. A decision is an answer
+/// about them the moment the enclave hands it over, whether or not anyone submits it, and
+/// `maxAttempts` here counts only submitted requests. The enclave must count its own
+/// answers; see services/signer/src/enclave-policy.ts.
+///
 /// So the chain enforces freshness and the enclave enforces the limits. Under the
 /// paper's threat model this is what a single trusted system gives: if the enclave is
 /// compromised it signs whatever it likes, here as in the payer key it already holds.
@@ -34,6 +39,9 @@ contract EnclavePolicyVault is BaselineEscrowVault {
 
     mapping(uint256 goalId => bytes32) public stateRoot;
     mapping(uint256 goalId => uint256) public credited;
+    /// With the owner, names the payer key, so an enclave that lost its memory can
+    /// still derive the key and sweep the goal.
+    mapping(uint256 goalId => bytes32) public goalEnrollment;
 
     error StaleState();
 
@@ -53,6 +61,29 @@ contract EnclavePolicyVault is BaselineEscrowVault {
     ) external returns (uint256 goalId) {
         goalId = _openGoal(params, enrollmentId, signature);
         stateRoot[goalId] = initialRoot;
+        goalEnrollment[goalId] = enrollmentId;
+    }
+
+    /// What the enclave reads to decide a request, from one block.
+    struct PolicyState {
+        address payer;
+        bool open;
+        uint32 callsRemaining;
+        uint64 seq;
+        bytes32 stateRoot;
+        uint256 credited;
+    }
+
+    function policyState(uint256 goalId) external view returns (PolicyState memory) {
+        Goal storage goal = goals[goalId];
+        return PolicyState({
+            payer: goal.payer,
+            open: goal.open,
+            callsRemaining: goal.callsRemaining,
+            seq: goal.seq,
+            stateRoot: stateRoot[goalId],
+            credited: credited[goalId]
+        });
     }
 
     /// The fields a decision signs, kept together to stay within the stack.

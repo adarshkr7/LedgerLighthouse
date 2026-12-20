@@ -624,6 +624,7 @@ describe("the shared vector", () => {
       kind: "memory",
       payer: async () => account as LocalAccount,
       enrollment: async () => account as LocalAccount,
+      policy: async () => account as LocalAccount,
     };
     const outcome = await makeSigner(chain, keys).sign({ goalId: 1n, seq: 1n });
     if (!outcome.ok) throw new Error(outcome.error);

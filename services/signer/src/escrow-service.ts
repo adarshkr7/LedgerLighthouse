@@ -21,7 +21,7 @@
  * against is a compromised enclave, which holds the key and can sign anything.
  */
 
-import { domainSeparator, isAddressEqual, type Address, type Hex, type LocalAccount } from "viem";
+import { domainSeparator, isAddressEqual, type Address, type Hex, type LocalAccount, type TypedDataDomain } from "viem";
 import {
   ENROLLMENT_TYPES,
   MAX_ESCROW_AMOUNT,
@@ -54,6 +54,8 @@ export interface EscrowSignerConfig {
   readonly eip712Version?: string;
   /** On by default; a fake chain in tests may switch it off. */
   readonly verifyDomainOnChain?: boolean;
+  /** The vault's EIP-712 domain. EscrowPolicyVault's unless the vault is of another kind. */
+  readonly enrollmentDomain?: TypedDataDomain;
   readonly now?: () => number;
 }
 
@@ -146,6 +148,8 @@ export class EscrowAuthorizationSigner implements SignerService {
       eip712Name,
       eip712Version,
       verifyDomainOnChain: options.config.verifyDomainOnChain ?? true,
+      enrollmentDomain:
+        options.config.enrollmentDomain ?? enrollmentDomain(options.config.chainId, options.config.vaultAddress),
       now: options.config.now ?? (() => Math.floor(Date.now() / 1000)),
     };
   }
@@ -168,7 +172,7 @@ export class EscrowAuthorizationSigner implements SignerService {
     const signer = await this.#keys.enrollment();
     const message = { payer: payer.address, owner, enrollmentId };
     const signature = await signer.signTypedData({
-      domain: enrollmentDomain(this.#config.chainId, this.#config.vaultAddress),
+      domain: this.#config.enrollmentDomain,
       types: ENROLLMENT_TYPES,
       primaryType: "Enrollment",
       message,

@@ -38,6 +38,11 @@ class CountingKeyStore implements KeyStore {
     this.derives += 1;
     return ACCOUNT;
   }
+
+  async policy(): Promise<LocalAccount> {
+    this.derives += 1;
+    return ACCOUNT;
+  }
 }
 
 const ID: Hex = `0x${"ab".repeat(32)}`;

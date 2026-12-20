@@ -51,6 +51,8 @@ export interface KeyStore {
   payer(owner: Address, enrollmentId: Hex): Promise<LocalAccount>;
   /** The key that signs enrollment statements. */
   enrollment(): Promise<LocalAccount>;
+  /** The key that signs policy decisions, for a vault whose limits the enclave holds. */
+  policy(): Promise<LocalAccount>;
   /** Where the keys come from, for /health. */
   readonly kind: "rofl" | "file" | "memory";
 }
@@ -84,6 +86,11 @@ export function enrollmentKeyId(chainId: number): string {
   return `enrollment/${chainId}`;
 }
 
+/** Like the enrollment key, readable before the vault that pins it is deployed. */
+export function policyKeyId(chainId: number): string {
+  return `policy/${chainId}`;
+}
+
 /** Derives every key from one source, under the ids above. */
 export class DerivedKeyStore implements KeyStore {
   readonly #source: RoflAppd;
@@ -104,6 +111,10 @@ export class DerivedKeyStore implements KeyStore {
 
   async enrollment(): Promise<LocalAccount> {
     return privateKeyToAccount(await this.#source.generateKey(enrollmentKeyId(this.#ns.chainId)));
+  }
+
+  async policy(): Promise<LocalAccount> {
+    return privateKeyToAccount(await this.#source.generateKey(policyKeyId(this.#ns.chainId)));
   }
 }
 

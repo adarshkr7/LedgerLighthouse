@@ -19,6 +19,7 @@ const check = process.argv.includes("--check");
 const CONTRACTS = [
   { contract: "PolicyVault", file: "policyVault.abi.ts", exportName: "policyVaultAbi" },
   { contract: "EscrowPolicyVault", file: "escrowPolicyVault.abi.ts", exportName: "escrowPolicyVaultAbi" },
+  { contract: "EnclavePolicyVault", file: "enclavePolicyVault.abi.ts", exportName: "enclavePolicyVaultAbi" },
   { contract: "TraceAnchor", file: "traceAnchor.abi.ts", exportName: "traceAnchorAbi" },
 ];
 

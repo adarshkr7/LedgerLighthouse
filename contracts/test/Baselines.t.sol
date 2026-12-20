@@ -215,6 +215,30 @@ contract BaselinesTest is Test {
         enclave.requestEscrowSpend(goalId, 150_000, VENDOR, uint64(block.timestamp) + 60, uint48(block.timestamp) + 60, before);
     }
 
+    function testThePolicyStateIsWhatTheSeparateReadsSay() public {
+        (bytes32 id, bytes memory sig) = _enrollment(enclave);
+        EnclaveState memory st = EnclaveState({approvedTotal: 0, salt: keccak256("salt")});
+        vm.prank(OWNER);
+        uint256 goalId = enclave.openEnrolledGoal(_params(), keccak256(abi.encode(uint256(1), st.approvedTotal, st.salt)), id, sig);
+        assertEq(enclave.goalEnrollment(goalId), id);
+        uint64 payBy = _payBy();
+        (bytes memory first, EnclaveState memory next,) = _decision(goalId, 150_000, st);
+        (uint64 seq,) = enclave.requestEscrowSpend(goalId, 150_000, VENDOR, payBy, uint48(payBy), first);
+        vm.warp(payBy);
+        enclave.reclaimExpired(goalId, seq);
+        vm.prank(OWNER);
+        enclave.closeGoal(goalId);
+
+        EnclavePolicyVault.PolicyState memory p = enclave.policyState(goalId);
+        assertEq(p.payer, payer);
+        assertFalse(p.open);
+        assertEq(p.callsRemaining, 3);
+        assertEq(p.seq, 1);
+        assertEq(p.stateRoot, _root(goalId, next));
+        assertEq(p.credited, 150_000);
+        assertEq(enclave.policyState(goalId + 1).payer, address(0));
+    }
+
     function testAForgedEnclaveDecisionIsRefused() public {
         (bytes32 id, bytes memory sig) = _enrollment(enclave);
         vm.prank(OWNER);

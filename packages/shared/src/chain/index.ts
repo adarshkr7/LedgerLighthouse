@@ -1,5 +1,7 @@
 export * from "./policyVault.abi.js";
 export * from "./escrowPolicyVault.abi.js";
+export * from "./enclavePolicyVault.abi.js";
+export * from "./enclave-policy.js";
 export * from "./escrow.js";
 export * from "./traceAnchor.abi.js";
 export * from "./usdc.js";

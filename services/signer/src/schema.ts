@@ -13,6 +13,8 @@
  * is refused whether or not it appears in the list.
  */
 
+import type { SealedLimits } from "@ntux402/shared";
+
 export interface SignRequest {
   readonly goalId: bigint;
   readonly seq: bigint;
@@ -205,4 +207,58 @@ export function parseEnrollRequest(
     return { ok: false, error: "enrollmentId: expected 32 bytes of hex" };
   }
   return { ok: true, value: { owner: owner as `0x${string}`, enrollmentId: id.toLowerCase() as `0x${string}` } };
+}
+
+// ------------------------------------------------ a vault whose limits the enclave holds
+
+/** All lowercase, which viem accepts whatever checksum the caller sent. */
+const lower = (v: `0x${string}`) => v.toLowerCase() as `0x${string}`;
+
+const isHex = (v: unknown, length?: number): v is `0x${string}` =>
+  typeof v === "string" && (length === undefined ? /^0x([0-9a-fA-F]{2})+$/ : new RegExp(`^0x[0-9a-fA-F]{${length * 2}}$`)).test(v);
+
+/** The object, if it has exactly these fields. */
+function exactly<K extends string>(raw: unknown, keys: readonly K[]): SchemaResult<Record<K, unknown>> {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return { ok: false, error: "body: expected an object" };
+  const extra = Object.keys(raw).filter((k) => !(keys as readonly string[]).includes(k));
+  const missing = keys.filter((k) => !(k in raw));
+  if (extra.length > 0) return { ok: false, error: `refused: unknown field(s) ${extra.join(", ")}.` };
+  if (missing.length > 0) return { ok: false, error: `missing field(s) ${missing.join(", ")}.` };
+  return { ok: true, value: raw as Record<K, unknown> };
+}
+
+/** `POST /limits`. The limits themselves are sealed, and are checked once opened. */
+export function parseSealedLimits(raw: unknown): SchemaResult<SealedLimits> {
+  const body = exactly(raw, ["owner", "enrollmentId", "ephemeralKey", "ciphertext"]);
+  if (!body.ok) return body;
+  const { owner, enrollmentId, ephemeralKey, ciphertext } = body.value;
+  const enrolled = parseEnrollRequest({ owner, enrollmentId });
+  if (!enrolled.ok) return enrolled;
+  if (!isHex(ephemeralKey, 32)) return { ok: false, error: "ephemeralKey: expected 32 bytes of hex" };
+  // Four words and the GCM tag.
+  if (!isHex(ciphertext, 144)) return { ok: false, error: "ciphertext: expected 144 bytes of hex" };
+  return { ok: true, value: { ...enrolled.value, owner: lower(enrolled.value.owner), ephemeralKey, ciphertext } };
+}
+
+export interface DecisionRequest {
+  readonly goalId: bigint;
+  readonly seq: bigint;
+  readonly amount: bigint;
+  readonly payTo: `0x${string}`;
+}
+
+/**
+ * `POST /decisions`. Unlike every other route this takes an amount and a payee, because the
+ * question is whether to allow them. The answer moves nothing: the vault records the request
+ * it is given, and `/authorizations` still reads that record and takes no terms.
+ */
+export function parseDecisionRequest(raw: unknown): SchemaResult<DecisionRequest> {
+  const body = exactly(raw, ["goalId", "seq", "amount", "payTo"]);
+  if (!body.ok) return body;
+  const pointer = parseSignRequest({ goalId: body.value.goalId, seq: body.value.seq });
+  if (!pointer.ok) return pointer;
+  const amount = parseUint(body.value.amount, "amount", MAX_UINT256);
+  if (!amount.ok) return amount;
+  if (!isHex(body.value.payTo, 20)) return { ok: false, error: "payTo: expected a 20-byte hex address" };
+  return { ok: true, value: { ...pointer.value, amount: amount.value, payTo: lower(body.value.payTo) } };
 }

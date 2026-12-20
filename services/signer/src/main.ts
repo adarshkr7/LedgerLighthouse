@@ -31,7 +31,8 @@ import {
 } from "./enclave-limit.js";
 import { openKeyStore } from "./keystore.js";
 import { createBootFailureServer, createSignerServer, type BootFailure } from "./http.js";
-import { openSigner } from "./open-signer.js";
+import { openEnclaveSigner, openSigner } from "./open-signer.js";
+import { EnclaveVaultReader } from "./enclave-vault.js";
 import { OnChainVaultReader } from "./vault.js";
 import { hintFor, summarize } from "./boot-failure.js";
 
@@ -67,7 +68,10 @@ async function boot(step: (name: string) => void) {
   // Read before the store is opened so a malformed limit fails next to the
   // other configuration errors, rather than after a socket has been probed.
   const enclaveLimits = enclaveLimitsFromEnv();
-  const vault = new OnChainVaultReader({ rpcUrl, vaultAddress, chainId });
+  // "enclave" serves an EnclavePolicyVault, whose limits this process holds. Not guessed from
+  // the vault: an RPC would then decide whether this signer answers questions about amounts.
+  const mode = process.env["SIGNER_POLICY"] || "chain";
+  if (mode !== "chain" && mode !== "enclave") throw new Error(`SIGNER_POLICY must be "chain" or "enclave", got "${mode}"`);
 
   // ROFL when a socket is configured, a seed file or memory otherwise.
   step("key store");
@@ -83,6 +87,7 @@ async function boot(step: (name: string) => void) {
   // still report it: deploying a vault needs this address first.
   step("enrollment key");
   enrollmentAddress = (await store.enrollment()).address;
+  if (mode === "enclave") policyAddress = (await store.policy()).address;
 
   /*
    * Wrapped, not configured in: the rate limit belongs to the enclave's key
@@ -90,11 +95,21 @@ async function boot(step: (name: string) => void) {
    */
   const keys = new RateLimitedKeyStore(store, enclaveLimits);
   step("settlement binding");
-  const signer = await openSigner({ vault, keys, chainId, usdcAddress, vaultAddress });
+  const reader = { rpcUrl, vaultAddress, chainId };
+  const common = { keys, chainId, usdcAddress, vaultAddress };
+  const { signer, policy } =
+    mode === "enclave"
+      ? await openEnclaveSigner({ ...common, vault: new EnclaveVaultReader(reader) })
+      : { signer: await openSigner({ ...common, vault: new OnChainVaultReader(reader) }), policy: undefined };
   const server = createSignerServer({
     signer,
+    ...(policy ? { policy } : {}),
     binding: { chainId, vault: vaultAddress, settlement: "escrow" },
-    custody: async () => ({ store: store.kind, enrollmentSigner: enrollmentAddress ?? "" }),
+    custody: async () => ({
+      store: store.kind,
+      enrollmentSigner: enrollmentAddress ?? "",
+      ...(policyAddress ? { policySigner: policyAddress } : {}),
+    }),
     log: (line) => log.info(line),
   });
 
@@ -110,6 +125,7 @@ async function boot(step: (name: string) => void) {
       store: roflSocket ? `ROFL enclave via ${roflSocket}` : (seedPath() ?? "in-memory seed (keys lost on restart)"),
       enrollmentSigner: enrollmentAddress,
     });
+    if (policy) log.warn("this process holds the limits of every goal it registers: a restart ends those goals");
     // Said plainly, every boot. A local key store is a demo affordance, and
     // the log should not let it pass as a deployment.
     if (!roflSocket) {
@@ -133,6 +149,8 @@ async function boot(step: (name: string) => void) {
 let failure: BootFailure | undefined;
 /** Set by boot once the key store is open; reported even when a later step fails. */
 let enrollmentAddress: string | undefined;
+/** The same for the policy key, which an EnclavePolicyVault pins. Only with SIGNER_POLICY=enclave. */
+let policyAddress: string | undefined;
 let failureServer: Server | undefined;
 for (let attempt = 1; ; attempt++) {
   let stage = "start";
@@ -155,6 +173,7 @@ for (let attempt = 1; ; attempt++) {
       detail,
       hint: hintFor(stage, detail),
       ...(enrollmentAddress ? { enrollmentSigner: enrollmentAddress } : {}),
+      ...(policyAddress ? { policySigner: policyAddress } : {}),
       since: failure?.since ?? new Date().toISOString(),
       attempts: attempt,
     };

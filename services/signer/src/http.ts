@@ -16,6 +16,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { RateLimiter, corsHeaders, rejected } from "@ntux402/shared/node";
 
 import { EnclaveRateLimitError } from "./enclave-limit.js";
+import type { EnclavePolicyService } from "./enclave-policy.js";
 import type { SignerService } from "./escrow-service.js";
 
 /** The fields the route handlers log. Every kind of signature has them. */
@@ -87,6 +88,11 @@ function send(
 
 export interface SignerServerOptions {
   readonly signer: SignerService<LoggedAuthorization>;
+  /**
+   * Only for a vault whose limits this enclave holds. Without it the three policy routes do
+   * not exist, and this API has no way to express an amount or a payee.
+   */
+  readonly policy?: EnclavePolicyService;
   /** Called for each request. Never receives a key or a signature payload. */
   readonly log?: (line: string) => void;
   /**
@@ -100,7 +106,7 @@ export interface SignerServerOptions {
    * /health. Lets a caller check custody from the signer's own account instead
    * of guessing from its URL. Counts only; never an address or a key.
    */
-  readonly custody?: () => Promise<{ readonly store: "rofl" | "file" | "memory"; readonly enrollmentSigner: string }>;
+  readonly custody?: () => Promise<{ readonly store: "rofl" | "file" | "memory"; readonly enrollmentSigner: string; readonly policySigner?: string }>;
 }
 
 /** Why the signer is not serving, as /health reports it. See `createBootFailureServer`. */
@@ -116,6 +122,7 @@ export interface BootFailure {
   readonly attempts: number;
   /** The enrollment address, when boot got far enough to derive it. */
   readonly enrollmentSigner?: string | undefined;
+  readonly policySigner?: string | undefined;
 }
 
 /**
@@ -270,6 +277,28 @@ export function createSignerServer(options: SignerServerOptions): Server {
             `value=${outcome.value.authorization.value}`,
         );
         send(res, 200, outcome.value, cors);
+        return;
+      }
+
+      const policy = options.policy;
+      if (policy && req.method === "GET" && path === "/policy-key") {
+        if (rejected(req, res, { limiter: SIGN_LIMIT })) return;
+        send(res, 200, await policy.keyStatement(), cors);
+        return;
+      }
+      if (policy && req.method === "POST" && (path === "/limits" || path === "/decisions")) {
+        if (rejected(req, res, { limiter: path === "/limits" ? MINT_LIMIT : SIGN_LIMIT })) return;
+        let parsed: unknown;
+        try {
+          parsed = JSON.parse((await readBody(req)) || "null");
+        } catch (e) {
+          send(res, 400, { error: e instanceof Error ? e.message : String(e) }, cors);
+          return;
+        }
+        const outcome = await (path === "/limits" ? policy.register(parsed) : policy.decide(parsed));
+        // The reason never says anything about the limits; see enclave-policy.ts.
+        log(`POST ${path} -> ${outcome.ok ? 200 : `${outcome.status} ${outcome.error}`}`);
+        send(res, outcome.ok ? 200 : outcome.status, outcome.ok ? outcome.value : { error: outcome.error }, cors);
         return;
       }
 

@@ -12,4 +12,6 @@ export * from "./keystore.js";
 export * from "./vault.js";
 export * from "./escrow-service.js";
 export * from "./open-signer.js";
+export * from "./enclave-policy.js";
+export * from "./enclave-vault.js";
 export * from "./http.js";
