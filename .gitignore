@@ -37,10 +37,17 @@ services/signer/.keys/
 # has to exist BEFORE those files are created rather than after.
 submission/
 
-# The paper, all of it: manuscript, figures, evaluation code and data. Ignored on main for now;
-# the version the paper cites is fixed by the tag `arxiv-v3`, which still contains paper/arxiv-v3
-# and paper/eval. Ignored, not merely untracked, so `git clean -fd` leaves it alone.
-paper/
+# The paper. The current manuscript (source, figures, table generator, built PDF) is tracked.
+# Everything else under paper/ (earlier versions, drafts, other submissions, notes, reviews) stays
+# local. Ignored, not merely untracked, so `git clean -fd` leaves it alone.
+paper/*
+!paper/arxiv-v3/
+paper/arxiv-v3/*
+!paper/arxiv-v3/*.tex
+!paper/arxiv-v3/build.sh
+!paper/arxiv-v3/main.pdf
+!paper/arxiv-v3/tables/
+paper/arxiv-v3/preamble.tex
 
 
 # Execution traces are run records: prompts, vendor relationships, amounts. They

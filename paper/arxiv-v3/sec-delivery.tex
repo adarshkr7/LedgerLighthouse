@@ -1,0 +1,62 @@
+\section{Key-Release Delivery for Digital Goods (Specified)}
+\label{sec:delivery}
+
+Theorem~\ref{prop:loss} stops at capture: a vendor that captures and delivers nothing is paid, within the limits. This section specifies a
+protocol that extends the protection to delivery for one kind of good (Figure~\ref{fig:exchange}). Only its dispute predicate is built and measured.
+The order states, the bond and the window are not built, and Section~\ref{sec:eval} does not evaluate them.
+
+\paragraph{Scope.} A \emph{digital good} is a byte string $M$ of at most 4 KiB whose hash $h_m = H(M)$ the vendor commits to before payment, such as a
+quote, a model's answer or a record computed before the 402 is sent. Larger goods need a chunked commitment. The protocol decides whether the released
+key opens the committed ciphertext to the committed bytes, not whether those bytes are what the buyer wanted. Only a named data source signing $h_m$
+can give them meaning.
+
+\subsection{The protocol}
+
+\paragraph{Offer and acceptance.} The vendor draws a fresh key $k$ per order, encrypts $M$ as $c$ with a keccak keystream (block $i$ is block $i$ of $M$
+XOR $\mathrm{keccak}(k, i)$), and answers the request with $c$ and an EIP-712 offer $\sigma_V$ over the payment terms, $h = H(k)$, $h_c = H(c)$, $h_m$,
+a fresh order identifier, the buyer, the vault, a last acceptance time $T_a$ and a delivery deadline $T$, signed by the key registered with its bond.
+The buyer's client checks $H(c) = h_c$ and keeps $c$ before submitting. The vault verifies $\sigma_V$, the price, an unused order identifier naming
+this buyer, and $t < T_a$ with $T - T_a \ge \delta$, the agreed inclusion delay. The request then takes the usual encrypted check and debit. On approval,
+one transaction funds the escrow, locks it against $(h, h_c, h_m, T)$ and reserves the penalty $\pi$ from the free balance of the vendor's bond, or
+reverts. Funding rechecks the offer and $t < T_a$, so an approval that arrives late creates no order, and confidential evaluation cannot shorten the
+vendor's margin.
+
+\paragraph{Release and capture.} The vendor calls \code{claim}$(k)$ before $T$. The vault checks $H(k) = h$, records $k$ and opens a dispute window $W$.
+After $W$ without a valid dispute the escrow captures to the vendor and releases $\pi$. If no valid $k$ is on chain by $T$, anyone may void the hold:
+the amount returns to the budget and $\pi$ goes to the buyer. This needs an extended escrow in which a funded order has exactly one terminal outcome,
+payer reclaim and goal closure cannot bypass the window, the capture deadline exceeds $T + W + \delta$, and a refund returns the tokens, credits the
+encrypted budget and restores one call exactly once. No outcome restores an attempt. Until then the order stays reserved in $R$ and $L$ of Section~\ref{sec:model}.
+
+\paragraph{Dispute.} Within $W$, anyone holding $c$ may submit it with a fee $f$. The vault checks $H(c) = h_c$ and $H(k) = h$, decrypts, and compares
+$H(\mathrm{Dec}_k(c))$ with $h_m$. A mismatch refunds the price, pays $\pi$ and returns $f$. A match pays $f$ to the vendor. Our predicate
+(\code{KeyReleaseVerifier}) uses 86{,}894 gas of execution on a 4{,}096-byte ciphertext plus about 65{,}000 for calldata, under 200{,}000 in all,
+excluding the unbuilt order, bond and refund logic. The fee must cover a full dispute's gas, which is not yet measured.
+
+\subsection{What each party is protected from}
+
+\paragraph{Buyer.} (D1) The vendor is paid only if it published a $k$ with $H(k) = h$ before $T$ and no valid dispute followed within $W$.
+(D2) Whenever $k$ is published, an accepting buyer holds $c$ and can decrypt. (D3) A vendor that does not publish $k$ by $T$ loses $\pi$, decided by
+the chain alone. (D4) If $\mathrm{Dec}_k(c) \ne M$, a dispute within $W$ refunds the price and pays $\pi$. These follow from the hash lock, the
+acceptance check, the atomic reservation and the commitments respectively.
+
+\paragraph{Vendor.} (V1) Once locked, the order cannot be changed by the buyer or its agent before $T$. (V2) A claim included before $T$ is paid unless
+a dispute proves the predicate false, and a false dispute pays the vendor $f$. (V3) Acceptance ends at $T_a \le T - \delta$, leaving time to claim.
+A claim discloses $k$ when broadcast, before it settles. By V1 it can revert only if late or wrong, and after a dropped block the vendor resubmits it
+until $T$. The vendor is exposed only if a claim submitted by $T - \delta$ misses $T$, the same inclusion assumption D3 makes for the buyer.
+
+\subsection{Assumptions and what remains open}
+
+The protocol assumes inclusion within $\delta$ on the canonical chain. Under A2 the buyer's agent may not dispute, so D4 needs another holder of $c$,
+such as the user's console or a watcher. Without one the loss is still bounded by Theorem~\ref{prop:loss}, and D1 to D3 need no disputes. Because $k$ is
+public, $M$ stays private only while $c$ does, and disputing publishes it. The allowlist, not the offer signature, limits which vendors are paid: a
+signed offer stops an orchestrator altering a quote, not an allowlisted vendor signing an inflated one. Vendors must also accept the vault as operator
+and post a bond. No end-to-end fair-exchange guarantee is established. Held services, such as a reserved GPU slot, need a different proof of
+delivery and remain future work (Section~\ref{sec:limits}).
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.88\linewidth}{!}{\input{fig-exchange}}
+\caption{The key-release protocol. Only the dispute predicate is built. Publishing $k$ and starting the window are one transaction; every other
+outcome is decided by what is or is not on chain.}
+\label{fig:exchange}
+\end{figure*}

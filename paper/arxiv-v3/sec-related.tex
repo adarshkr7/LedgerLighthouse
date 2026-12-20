@@ -1,0 +1,91 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Separating reasoning from authority.} Keeping authority away from the model that reads untrusted data is established. The dual-LLM
+pattern~\cite{willison}, design patterns for resistant agents~\cite{patterns} and CaMeL~\cite{camel}, in which an interpreter checks capability
+policies on every tool call, constrain what injected text can cause. CaMeL's policies run in the agent's host, so code execution there defeats them;
+ours run on a chain and in a signer outside it. The two compose. PACE~\cite{pace} is the closest system: a deterministic verifier signs a decision record
+for each transaction and a smart account checks it, binding policy approval to on-chain execution, as our vault's operator role does for x402 payments.
+PACE checks one transaction at a time and reports that a multi-step drain passes its guards; our vault carries a cumulative budget and call count, and our
+accounting model is about exactly those sequences. PACE does not hide its limits or study what repeated requests reveal; we hide them, bound what the
+decisions reveal and measure how little that bound leaves. Its evaluation of model behaviour is broader than ours. Mao et al.~\cite{mao2026} recommend
+separating cognition from custody with scoped spending policies at the signing layer, of which this work is an instance, and the Cloud Security Alliance
+note~\cite{csa2026} reaches the same advice. Acharya~\cite{acharya2025} proposes an agent wallet that checks a user-signed mandate, without an implementation
+and without considering probing. We claim novelty only for the confidential, cumulative construction on x402's escrow and for the failure analysis. The
+closest precedent for that analysis is in payment channels, discussed below; we did not find the interaction between refunds and probing in work on agent payments. AgentDojo~\cite{agentdojo} measures whether attacks succeed, including in a
+banking suite; we bound what a successful one costs.
+
+\paragraph{Attacks on agent payment protocols.} Several studies examine x402 itself. Li et al.~\cite{li2026five} and Ling et al.~\cite{ling2026} attack its
+implementations, through replay, duplicate settlement and weak binding between a payment and a resource. Jiang et al.~\cite{jiang2026} model x402, MPP, ACP and AP2 in
+Tamarin and report missing bindings between stages; Louck~\cite{louck2026} finds structural flaws that do not depend on the model in AP2 and two agent platforms.
+You et al.~\cite{you2026} compare the terms a commerce mandate specifies with those the token contract enforces from the signature, and bind the two through the signed nonce, as the escrow
+we build on does. They ask
+whether the protocol keeps its promises to honest parties. We assume the agent is already lost and ask what it can still spend. Their mechanised models are a standard
+our hand proofs do not meet.
+
+\paragraph{Agent payments and delegated spending.} x402~\cite{x402} and Google's Agent Payments Protocol~\cite{ap2} define how an agent pays and how a
+mandate is expressed. Smart-account permissions~\cite{erc4337,erc7715,erc7710} let a session key or delegation spend only within limits the account enforces,
+which holds under A2 and, unlike our design, also holds when the signing key is compromised, since the account is the payer. Our plaintext comparator is that
+ordinary case in policy terms; an account whose validation consults our vault's record would remove the payer key from the trusted base, and we have not built
+it. x402's auth-capture scheme~\cite{x402authcapture} and Offer and Receipt extension~\cite{x402offer} give separate capture and signed terms, not delivery.
+The Agentic Settlement Protocol~\cite{asp2026} builds refundable purchases on the same authorize-and-capture escrow, with an operator trusted to confirm
+fulfilment; our operator is the buyer's policy.
+
+\paragraph{Confidential contracts and rollback.} Hawk~\cite{hawk} and Ekiden~\cite{ekiden} keep contract state private with cryptography and trusted hardware;
+Zama's fhEVM~\cite{fhevm} and Inco Lightning~\cite{inco} expose encrypted types to ordinary contracts. Our enclave-held comparator anchors an enclave's state on
+chain to stop rollback, as ROTE~\cite{rote} and Nimble~\cite{nimble} do with their own counters and logs. Anchoring the state is not enough to keep it secret from a caller who
+collects answers and discards them (Section~\ref{sec:compare}).
+
+\paragraph{Fair exchange.} Fair exchange needs a trusted third party~\cite{pagnia1999}; optimistic protocols involve it only on dispute~\cite{asokan1998}.
+Hash-time-locked contracts~\cite{lightning} make a payment conditional on a preimage. Zero-knowledge contingent payment~\cite{maxwell2016,campanelli2017} and
+FairSwap~\cite{fairswap} extend the condition to a property of the delivered data. Our protocol is a hash lock with a bond and a FairSwap-style dispute,
+restricted to one predicate whose execution and calldata fit under 200{,}000 gas; the complete dispute transition is not built. Unlike FairSwap, whose
+judge checks one faulty step, it decrypts the whole ciphertext on chain, which is why goods are limited to 4 KiB. A402~\cite{a402} binds payment to execution and
+delivery of the service with trusted hardware and adaptor signatures in payment channels.
+
+\paragraph{Information flow.} The separation of an untrusted requester from a small mediator follows the reference monitor concept~\cite{anderson}. The
+probing attack is a failure of robust declassification~\cite{zdancewic2001}, and the attempt budget a quantitative bound in the sense of
+Smith~\cite{smith2009}. Counting what an adaptive attacker learns per query follows K\"opf and Basin~\cite{kopf2007}, and our vendor's expected revenue is a gain
+function in the sense of Alvim et al.~\cite{alvim2012}. A seller that learns a buyer's valuation from accepted and refused prices is the setting of online posted
+pricing~\cite{kleinberg2003}; ours differs in that the answers come from a policy with a fixed number of them.
+
+\paragraph{Probing payment channels.} The Lightning Network hides channel balances, and payments that are never completed reveal them: an attacker routes payments that it
+ensures will fail and reads the balance from how they fail, at little cost since no money moves~\cite{herrera2019,tikhomirov2020}. Our refund leak has the same cause, a
+reservation that is released when a payment does not complete. The secret differs, a user's spending policy and not a node's liquidity, and so does the remedy: the policy
+is enforced at one contract that sees every question, so the questions can be counted.
+
+\section{Limitations}
+\label{sec:limits}
+
+The enclave ran on one rented testnet machine for one day: a campaign, one benchmark run and one wipe test. The matched baselines and the earlier
+benchmarks used a local signer with a seed file, and the vault pins the enrollment address the enclave reports without verifying its attestation. Physical attacks on TDX
+hosts extract attestation keys and forge quotes~\cite{teefail}, and ROFL's machines are run by operators the user does not choose, so an enclave's host is a real part of
+the signer's trust. The arguments of Section~\ref{sec:security} are by hand, and the contracts have not been audited. Inco's properties I1 to
+I5 are assumed, and liveness depends on its covalidators. A compromised signer can sign a plain transfer, because the payer is a key; only a smart-account payer
+would remove that. Requests on a goal are strictly sequential. The decision-channel theorem assumes no reveals on dropped branches, which the deployment does not enforce,
+and its relation to the deployed transcript rests on the unproven assumptions of Section~\ref{sec:leakthm}. The injection study has one free model through one
+gateway, five samples per arm, and an agent that is told the limits it is held to. The delivery protocol is specified and only its predicate is built; held services, chunked commitments for goods larger
+than 4 KiB and any check of quality beyond a committed hash are future work. The system has not run on mainnet. A vendor must accept the
+vault as the escrow's operator, and with it the vault's code: a look-alike vault could take delivery and refuse every \code{claim} until the hold lapses, so vendors would
+have to check a vault against a known build before serving its buyers. In ours, closing a goal does not stop a vendor capturing a payment already held, and the vault voids a
+hold only after its capture deadline; a vendor should deliver only once the payment is held.
+
+\section{Conclusion}
+
+An agent that reads what sellers write cannot be made trustworthy by inspecting that text, and it need not be. With payments collectable only through the
+policy contract and a payer enrolled for the user's wallet, a fully compromised agent keeps a bounded spending authority over the life of a goal, and the
+bound survives a lying RPC and dropped blocks. Keeping the limits secret is a smaller gain than it first appears: refunds made the private policy free to
+question, an attempt budget restores a bound, and on realistic caps that bound leaves a probing vendor close to full knowledge after a handful of answers.
+For agents that pay, the lasting design question is not how to hide a limit but how few questions to answer about it.
+
+\paragraph{Artifact.} Source code, contracts, tests, run logs, raw benchmark records, the leakage computation and the injection study's harness and results
+are at \url{https://github.com/adarshkr7/LedgerLighthouse}, tag \code{arxiv-v3.1}; its \code{ARTIFACT.md} maps each claim to its record. The run records are
+in \code{docs/runs}, the paper's source in \code{paper/arxiv-v3}, the evaluation code and data in \code{docs/eval}, and the enclave's image digest, measurements and
+policy in \code{services/signer} and \code{docs/runs}. Every data table in this paper is generated from those records by one script.
+What reproduces offline: the Solidity suites, including the accounting invariants, which install a recorded snapshot of the escrow, collector and USDC at
+Base Sepolia block 56{,}480{,}000; the TypeScript suites; the leakage computation; and the full flow on a local fork with a stand-in for Inco. What needs the
+network: the fork suites that test against live state (they skip, and say so, without \code{ESCROW\_FORK\_RPC}), the live runs (Base Sepolia, test USDC, and
+Inco's covalidators), the injection study (a model gateway), and anything about the enclave (an Oasis ROFL machine). Failed and stalled runs are kept beside
+the successful ones.
+
+\paragraph{Acknowledgements.} I thank Krishan Pratap Sharma (IIT Bombay) for reading, discussion and help with the formal framing.

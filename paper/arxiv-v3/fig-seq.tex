@@ -1,0 +1,65 @@
+\begin{tikzpicture}[x=0.9cm,y=-0.62cm,
+    msg/.style={-{Stealth[length=2mm]},thick},
+    rmsg/.style={-{Stealth[length=2mm]},thick,dashed},
+    mlab/.style={font=\scriptsize,fill=white,inner sep=1pt,align=center},
+    % a label that starts at the arrow's left end and runs right, for labels wider than their arrow
+    llab/.style={font=\scriptsize,fill=white,inner sep=1pt,anchor=south west,xshift=6pt,yshift=1pt},
+    act/.style={draw,thick,fill=white,font=\scriptsize\bfseries,align=center,minimum width=1.6cm,minimum height=0.75cm,inner xsep=2pt,rounded corners=2pt}]
+  \def\xU{0}\def\xO{2.2}\def\xV{4.4}\def\xP{6.6}\def\xI{8.8}\def\xS{11.0}\def\xF{13.2}\def\xE{15.4}\def\xT{17.6}
+  \node[act,draw=gray]      at (\xU,0) {User's\\console};
+  \node[act,draw=untrusted] at (\xO,0) {Orches-\\trator};
+  \node[act,draw=untrusted] at (\xV,0) {Vendor\\(mock API)};
+  \node[act,draw=chain]     at (\xP,0) {Escrow-\\PolicyVault};
+  \node[act,draw=gray]      at (\xI,0) {Inco};
+  \node[act,draw=enclave]   at (\xS,0) {Signer};
+  \node[act,draw=gray]      at (\xF,0) {Facili-\\tator};
+  \node[act,draw=chain]     at (\xE,0) {Escrow and\\collector};
+  \node[act,draw=gray]      at (\xT,0) {USDC};
+  \foreach \x in {\xU,\xO,\xV,\xP,\xI,\xS,\xF,\xE,\xT} \draw[gray!60,thick] (\x,0.8) -- (\x,35.4);
+
+  % --- setup
+  \fill[gray!10] (-1,1.3) rectangle (18.6,10.2);
+  \node[font=\scriptsize\bfseries,anchor=west] at (-0.95,1.65) {once per goal};
+  \draw[msg] (\xU,2.4) -- node[mlab,above]{POST /enrollments \{owner, fresh enrollmentId\} (through the orchestrator)} (\xS,2.4);
+  \draw[rmsg] (\xS,3.4) -- node[mlab,above]{payer = derived(owner, id); statement signed by the enrollment key} (\xU,3.4);
+  \node[mlab,anchor=west] at (\xU+0.1,4.3) {check statement against the pinned key and the vault's \code{enrollmentSigner()}; encrypt budget, cap};
+  \draw[msg] (\xU,5.4) -- (\xP,5.4);
+  \node[llab] at (\xU,5.4) {openEnrolledGoal(ciphertexts, payer, relay, allowlist, \ldots, id, statement) + 2 fees};
+  \node[mlab,anchor=west,text width=4.4cm] at (\xP+0.1,6.6) {verifies statement for msg.sender; binds payer; records id};
+  \draw[msg] (\xU,7.8) -- node[mlab,above]{after 3 confirmations: re-read payerGoal, owner, id; then USDC transfer(payer, fixed amount)} (\xT,7.8);
+  \node[mlab,anchor=west] at (\xU+0.1,9.2) {a dropped setup leaves the payer bindable by this owner alone};
+
+  % --- run
+  \draw[msg] (\xO,11.2) -- node[mlab,above]{GET /resource} (\xV,11.2);
+  \draw[rmsg] (\xV,12.2) -- (\xO,12.2);
+  \node[llab] at (\xO,12.2) {402 + terms (attacker text)};
+  \node[mlab,anchor=west] at (\xO+0.1,13.5) {strict parse; payBy = arrival + maxTimeout; model returns proceed or skip};
+  \draw[msg] (\xO,15.0) -- (\xP,15.0);
+  \node[llab] at (\xO,15.0) {requestEscrowSpend(goalId, amount, payTo, resource, payBy, captureDeadline, keyHash)};
+  \draw[msg] (\xP,15.9) -- node[mlab,above]{ge, and, select, sub, reveal (events)} (\xI,15.9);
+  \node[mlab,anchor=west,text width=4.4cm] at (\xP+0.1,17.0) {attempts $-1$; window frozen; budget debited by ok ? a : 0};
+  \draw[msg] (\xO,18.9) -- node[mlab,above,pos=0.7]{attestedReveal(decision handle), polled} (\xI,18.9);
+  \draw[rmsg] (\xI,19.9) -- node[mlab,above,pos=0.3]{plaintext + covalidator signatures} (\xO,19.9);
+  \draw[msg] (\xO,21.1) -- (\xP,21.1);
+  \node[llab] at (\xO,21.1) {finalizeDecision(goalId, seq, ok, sigs)};
+  \node[mlab,anchor=west,text width=4.4cm] at (\xP+0.1,22.2) {verified against the stored handle; calls $-1$ if approved};
+  \draw[msg] (\xO,23.8) -- node[mlab,above,pos=0.8]{POST /authorizations \{goalId, seq\}} (\xS,23.8);
+  \draw[msg] (\xS,24.8) -- node[mlab,above]{read record, goal, enrollment id} (\xP,24.8);
+  \draw[rmsg] (\xS,25.8) -- (\xO,25.8);
+  \node[llab] at (\xO,25.8) {receiveWithAuthorization to the collector, nonce = H(PaymentInfo)};
+  \draw[msg] (\xO,27.0) -- (\xV,27.0);
+  \node[llab] at (\xO,27.0) {GET /resource + PAYMENT-SIGNATURE};
+  \draw[msg] (\xV,28.0) -- node[mlab,above,pos=0.25]{POST /settle} (\xF,28.0);
+  \draw[msg] (\xF,29.0) -- node[mlab,above,pos=0.4]{vault.authorize: checks record, open goal, whole amount} (\xP,29.0);
+  \draw[msg] (\xP,29.9) -- node[mlab,above]{\textbf{funding}: escrow.authorize} (\xE,29.9);
+  \draw[msg] (\xE,30.7) -- (\xT,30.7);
+  \node[mlab,anchor=south east,yshift=1pt] at (\xT-0.15,30.7) {receiveWithAuthorization};
+  \draw[rmsg] (\xF,31.5) -- node[mlab,above,pos=0.25]{held, tx hash} (\xV,31.5);
+  \draw[msg] (\xV,32.5) -- (\xP,32.5);
+  \node[llab] at (\xV,32.5) {vault.claim(goalId, seq, key)};
+  \draw[msg] (\xP,33.4) -- node[mlab,above]{\textbf{capture}: pays the vendor} (\xE,33.4);
+  \draw[rmsg] (\xV,34.6) -- (\xO,34.6);
+  \node[llab] at (\xO,34.6) {200 + data (\textbf{delivery}; not bound to payment)};
+  \node[font=\scriptsize,align=left,anchor=north west,inner sep=0pt,text width=17.6cm] at (-1,35.9)
+   {Measured on Base Sepolia on 9 November 2026 (Table~\ref{tab:baselines}), with the signer on a local machine: request to claim took a median of 21.6\,s. A rejection stops after \code{finalizeDecision}. A decision Inco does not reveal within 180\,s is reported as such, not as a rejection, because the debit committed. An approval never funded can be reclaimed once \code{validBefore} has passed; a held payment never captured, once the capture deadline has passed, when the funds return to the payer. The amount and the call return; the attempt does not.};
+\end{tikzpicture}

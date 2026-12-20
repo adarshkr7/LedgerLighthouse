@@ -321,7 +321,7 @@ Two traps worth knowing: `oasis rofl build` will not run on native Windows, and 
 | `docs/ARCHITECTURE.md` | The design, at more length than the paper |
 | `docs/eval/` | The prompt-injection study (harness and every model answer) and the leakage computation |
 | `docs/BENCHMARKS.md` | What each benchmark, test log and study record means, field by field |
-| `paper/` | Not tracked on `main` for now. The paper's source, PDF and table generator are in tag `arxiv-v3` |
+| `paper/arxiv-v3/` | The current manuscript: LaTeX source, PDF and table generator. Tag `arxiv-v3` fixes the November version |
 | `ARTIFACT.md` | Which record backs which claim, and how to reproduce it |
 
 The standalone verifier referenced above lives in [`services/trace/`](services/trace/): it needs only

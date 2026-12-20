@@ -1,0 +1,32 @@
+\begin{tabular}{@{}r rr rr rr rrr@{}}
+\toprule
+& \multicolumn{2}{c}{Uniform} & \multicolumn{2}{c}{Log-uniform} & \multicolumn{2}{c}{Round numbers} & \multicolumn{3}{c}{Honest completion} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-10}
+$m$ & bits & $V_m$ & bits & $V_m$ & bits & $V_m$ & $q{=}0.8$ & $q{=}0.9$ & $q{=}0.98$ \\
+\midrule
+0 & 0.0 & 0.001 & 0.0 & 0.13 & 0.0 & 0.06 & -- & -- & -- \\
+1 & 1.0 & 0.002 & 0.6 & 0.20 & 0.9 & 0.12 & -- & -- & -- \\
+2 & 2.0 & 0.004 & 1.1 & 0.28 & 1.9 & 0.23 & -- & -- & -- \\
+3 & 3.0 & 0.008 & 1.4 & 0.36 & 2.9 & 0.45 & -- & -- & -- \\
+4 & 4.0 & 0.02 & 1.8 & 0.45 & 3.7 & 0.79 & -- & -- & -- \\
+5 & 5.0 & 0.03 & 2.0 & 0.54 & 3.8 & 0.85 & 0.33 & 0.59 & 0.90 \\
+7 & 7.0 & 0.13 & 2.4 & 0.73 & 3.9 & 0.92 & 0.85 & 0.97 & 1.00 \\
+10 & 10.0 & 1.00 & 2.9 & 1.00 & 4.0 & 1.00 & 0.99 & 1.00 & 1.00 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}r rrr rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{One open, no refunds} & \multicolumn{3}{c}{One open, refunded} & \multicolumn{3}{c}{Several open} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+$m$ & Unif. & Log & Round & Unif. & Log & Round & Unif. & Log & Round \\
+\midrule
+1 & 50 & 37 & 37 & 50 & 37 & 37 & 50 & 37 & 37 \\
+2 & 67 & 53 & 60 & 67 & 53 & 60 & 75 & 63 & 73 \\
+3 & 75 & 63 & 73 & 80 & 69 & 81 & 88 & 79 & 90 \\
+4 & 80 & 69 & 81 & 89 & 81 & 92 & 94 & 89 & 97 \\
+5 & 83 & 73 & 86 & 94 & 90 & 97 & 97 & 94 & 99 \\
+7 & 88 & 79 & 90 & 99 & 97 & 99 & 99 & 99 & 100 \\
+10 & 91 & 84 & 94 & 100 & 100 & 100 & 100 & 100 & 100 \\
+\bottomrule
+\end{tabular}

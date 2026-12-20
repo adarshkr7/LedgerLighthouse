@@ -9,9 +9,9 @@ It holds the system, every test, every recorded run with its raw data, the evalu
 generates every data table in the paper from those records. Nothing in a table is typed by hand. Failed and stalled
 runs are kept beside the successful ones and are labelled as such.
 
-**On `main`, `paper/` is not tracked for now.** The paper's source and its table generator (`paper/arxiv-v3/`) are in the
-tag `arxiv-v3`, which the paper cites: run `git checkout arxiv-v3`, or browse
-[`https://github.com/adarshkr7/LedgerLighthouse/tree/arxiv-v3/paper`](https://github.com/adarshkr7/LedgerLighthouse/tree/arxiv-v3/paper). Rows below marked *(tag)* are there; everything else is on `main`. The evaluation code and data that were under
+**`paper/arxiv-v3/` on `main` is the current manuscript**, revised in December 2026 under the title *A Payment Firewall
+for AI Agents, and What Its Refunds Leak*. The November version named above is fixed by the tag `arxiv-v3`
+([browse it](https://github.com/adarshkr7/LedgerLighthouse/tree/arxiv-v3/paper)). The evaluation code and data that were under
 `paper/eval/` in the tag are in `docs/eval/` on `main`. [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) explains what each
 record and each field means.
 
@@ -22,8 +22,8 @@ Earlier versions of the paper cite the tags `arxiv-v1`, `arxiv-v1.1` and `arxiv-
 
 | Path | What it is |
 | --- | --- |
-| `paper/arxiv-v3/` *(tag)* | The paper: LaTeX source (`main.tex`, `sec-*.tex`, `fig-*.tex`), the built `main.pdf`, and `build.sh` (TeX Live in Docker) |
-| `paper/arxiv-v3/tables/make_tables.py` *(tag)* | Regenerates every data table and every number macro (`numbers.tex`) from the records below |
+| `paper/arxiv-v3/` | The paper: LaTeX source (`main.tex`, `sec-*.tex`, `fig-*.tex`), the built `main.pdf`, and `build.sh` (TeX Live in Docker) |
+| `paper/arxiv-v3/tables/make_tables.py` | Regenerates every data table and every number macro (`numbers.tex`) from the records below |
 | `docs/eval/injection-v2.mts`, `docs/eval/results-v2/` | Injection study, version 2: harness and every model answer |
 | `docs/eval/injection-eval.mts`, `docs/eval/results/` | Injection study, version 1 (earlier versions of the paper) |
 | `docs/eval/leakage/` | Exact leakage computation on three cap priors, and its output |
@@ -98,8 +98,7 @@ cd contracts && forge test --match-contract AccountingInvariants   # J1-J4 from 
 cd contracts && python -I mutate-accounting.py                     # the 14 mutants
 pnpm --filter @ntux402/e2e run bench:stats ../../docs/runs/bench-v3-2026-11-09-run2.json   # any bench record's statistics
 python -I docs/eval/leakage/leakage.py                             # the leakage table's inputs
-git checkout arxiv-v3                                              # the two lines below need the tag
-python -I paper/arxiv-v3/tables/make_tables.py                     # every table, from docs/runs and paper/eval in the tag
+python -I paper/arxiv-v3/tables/make_tables.py                     # every table, from docs/runs and docs/eval
 paper/arxiv-v3/build.sh                                            # the PDF (Docker)
 ```
 
