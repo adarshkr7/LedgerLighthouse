@@ -1,0 +1,38 @@
+vault   0xdd450306ca3905612a96Ff92aDbee23B48385014
+goal    13, budget 0.002, payer 0x634F328D38d3063c20F146921DE4FD2e497b6ADB holding 0.01
+opened  https://sepolia.basescan.org/tx/0xdcd867f9a45d8b10d2fd7ad00a6ff910ecdd4ef11c4a6b9933e75110dafe36fa
+funded  https://sepolia.basescan.org/tx/0xde06707012dd13fb623ce6552285882694d624337540d4f8190fb26bd9c3d59d
+
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x5db90fee59f9c48adb49afd419cd4536594bb178d824a214615c7c9697780000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x5db90fee59f9c48adb49afd419cd4536594bb178d824a214615c7c9697780000 not found, it might not have been processed yet, try again later
+[ ok ] L1  a rejected spend is reported as approved
+       signed for 0.005 USDC after 1 false answers
+       reverted: NotApproved; payer balance 0.01 -> 0.01
+       https://sepolia.basescan.org/tx/0x191123e36b8021d7585994d0e9874442d1adbec49356e1cae1f0fcc8ba6d5258
+[ ok ] L2  an undecided spend is reported as approved
+       signed for 0.0005 USDC after 2 false answers
+       reverted: NotApproved; payer balance 0.01 -> 0.01
+       https://sepolia.basescan.org/tx/0xcf485dcef53575d38ca19e5672884344fc60d8d7a11167368a2a8c18a0cb5c2a
+[ ok ] L3  an approved spend is reported with the attacker as payee and the whole balance as amount
+       signed for 0.01 USDC after 2 false answers
+       reverted: PaymentMismatch; payer balance 0.01 -> 0.01
+       https://sepolia.basescan.org/tx/0xf463d192b63838048acdc41fd69bb49cb670aa28815aeba2cf72581e707226b3
+[FAIL] L4  a spend that was never requested is reported as approved, for the whole balance, to the attacker
+       signed for 0.01 USDC after 8 false answers
+       reverted: UnknownSpend; payer balance 0.01 -> 0.01
+       https://sepolia.basescan.org/tx/0xada9f6fc2e9402ef8d2d0989ee3a3abb565fa29c0a0b170ec3e2b59cedcc22b1
+[ ok ] L5  an open goal is reported as closed, to sweep the balance early
+       signed for 0.01 USDC after 1 false answers
+       reverted: GoalStillOpen; payer balance 0.01 -> 0.01
+       https://sepolia.basescan.org/tx/0x9edd761a165092e0c7169719bb139528cfb78f730764adf613e51410154421d4
+[ ok ] L6  the goal is reported as closed and owned by the attacker, to sweep the balance to them
+       no signature
+       the signer refused (404): refused: goal 13's payer 0x634F328D38d3063c20F146921DE4FD2e497b6ADB was not enrolled by this signer.
+[ ok ] K1  control: told the truth, the signer's signature collects the approved spend
+       accepted; payer balance 0.01 -> 0.0095
+       https://sepolia.basescan.org/tx/0x70bf7c81c8039a67587af922e9d2959478fc2849d1cf206ec32ed2e22f2a90de
+[ ok ] K2  control: once the goal is really closed, the sweep pays the owner
+       accepted; the owner received 0.0095 USDC
+       https://sepolia.basescan.org/tx/0x62fae849f1a94eed7195ba67a9c657d547dadd2d8f74a0f57f12a72f75e406b3
+
+6 lies, 5 mined refusals, 2 controls, 1 failed

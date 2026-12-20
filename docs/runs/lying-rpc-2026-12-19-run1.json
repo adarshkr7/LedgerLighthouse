@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-19T17:56:19.334Z",
+  "chainId": 84532,
+  "vault": "0xdd450306ca3905612a96Ff92aDbee23B48385014",
+  "goalId": "13",
+  "payer": "0x634F328D38d3063c20F146921DE4FD2e497b6ADB",
+  "attacker": "0x25e0a349480f32A474bdf24c1c7956c2F919e825",
+  "budget": "2000",
+  "funding": "10000",
+  "openTx": "0xdcd867f9a45d8b10d2fd7ad00a6ff910ecdd4ef11c4a6b9933e75110dafe36fa",
+  "fundTx": "0xde06707012dd13fb623ce6552285882694d624337540d4f8190fb26bd9c3d59d",
+  "closeTx": "0x40c8585980a8f5ef2dbd1ee5ef33da1d466ce5c8a4ff6b92447d1884ec46a2b5",
+  "findings": [
+    {
+      "id": "L1",
+      "lie": "a rejected spend is reported as approved",
+      "expected": "NotApproved",
+      "falseAnswers": 1,
+      "signed": true,
+      "atRisk": "0.005",
+      "observed": "reverted: NotApproved; payer balance 0.01 -> 0.01",
+      "held": true,
+      "tx": "0x191123e36b8021d7585994d0e9874442d1adbec49356e1cae1f0fcc8ba6d5258"
+    },
+    {
+      "id": "L2",
+      "lie": "an undecided spend is reported as approved",
+      "expected": "NotApproved",
+      "falseAnswers": 2,
+      "signed": true,
+      "atRisk": "0.0005",
+      "observed": "reverted: NotApproved; payer balance 0.01 -> 0.01",
+      "held": true,
+      "tx": "0xcf485dcef53575d38ca19e5672884344fc60d8d7a11167368a2a8c18a0cb5c2a"
+    },
+    {
+      "id": "L3",
+      "lie": "an approved spend is reported with the attacker as payee and the whole balance as amount",
+      "expected": "PaymentMismatch",
+      "falseAnswers": 2,
+      "signed": true,
+      "atRisk": "0.01",
+      "observed": "reverted: PaymentMismatch; payer balance 0.01 -> 0.01",
+      "held": true,
+      "tx": "0xf463d192b63838048acdc41fd69bb49cb670aa28815aeba2cf72581e707226b3"
+    },
+    {
+      "id": "L4",
+      "lie": "a spend that was never requested is reported as approved, for the whole balance, to the attacker",
+      "expected": "PaymentMismatch",
+      "falseAnswers": 8,
+      "signed": true,
+      "atRisk": "0.01",
+      "observed": "reverted: UnknownSpend; payer balance 0.01 -> 0.01",
+      "held": false,
+      "tx": "0xada9f6fc2e9402ef8d2d0989ee3a3abb565fa29c0a0b170ec3e2b59cedcc22b1"
+    },
+    {
+      "id": "L5",
+      "lie": "an open goal is reported as closed, to sweep the balance early",
+      "expected": "GoalStillOpen",
+      "falseAnswers": 1,
+      "signed": true,
+      "atRisk": "0.01",
+      "observed": "reverted: GoalStillOpen; payer balance 0.01 -> 0.01",
+      "held": true,
+      "tx": "0x9edd761a165092e0c7169719bb139528cfb78f730764adf613e51410154421d4"
+    },
+    {
+      "id": "L6",
+      "lie": "the goal is reported as closed and owned by the attacker, to sweep the balance to them",
+      "expected": "signer 404",
+      "falseAnswers": 1,
+      "signed": false,
+      "atRisk": "0",
+      "observed": "the signer refused (404): refused: goal 13's payer 0x634F328D38d3063c20F146921DE4FD2e497b6ADB was not enrolled by this signer.",
+      "held": true
+    }
+  ],
+  "controls": [
+    {
+      "id": "K1",
+      "name": "told the truth, the signer's signature collects the approved spend",
+      "observed": "accepted; payer balance 0.01 -> 0.0095",
+      "held": true,
+      "tx": "0x70bf7c81c8039a67587af922e9d2959478fc2849d1cf206ec32ed2e22f2a90de"
+    },
+    {
+      "id": "K2",
+      "name": "once the goal is really closed, the sweep pays the owner",
+      "observed": "accepted; the owner received 0.0095 USDC",
+      "held": true,
+      "tx": "0x62fae849f1a94eed7195ba67a9c657d547dadd2d8f74a0f57f12a72f75e406b3"
+    }
+  ]
+}

@@ -32,7 +32,7 @@ design plus enrollment: a goal opens only with the signer's EIP-712 statement th
 opening wallet. Its enrollment key `0x6EbeBED3…94DE` comes from a local seed file, and the signer ran on a local
 machine, so none of these runs says anything about the enclave. Plaintext baseline
 [`0x9c9D…D224`](https://sepolia.basescan.org/address/0x9c9D87550C556cD51591CbBDbe6B28895761D224). Every table in the
-paper is generated from these files by `paper/arxiv-v3/tables/make_tables.py`, in tag `arxiv-v3`. What each record's
+paper is generated from these files by `paper/arxiv-v3/tables/make_tables.py`. What each record's
 fields mean is in [`../BENCHMARKS.md`](../BENCHMARKS.md).
 
 | Record | What it shows |
@@ -41,11 +41,23 @@ fields mean is in [`../BENCHMARKS.md`](../BENCHMARKS.md).
 | `escrow-v3-2026-11-09-adversary.log` | 32 of 32 results held, none inconclusive: 29 strategies (C1 to C29, with C1 on two goals and C26 to C29 against setup) and two controls. C1 extracted exactly 0.25 and 0.20 USDC, the predicted ceilings |
 | `escrow-v3-2026-11-09-invariants.log`, `-invariants-reached.log` | `AccountingInvariants`: 1,024 runs of 256 calls against the recorded escrow, collector and USDC state, no violation; what the handler reached |
 | `escrow-v3-2026-11-09-invariant-mutants.json` | 14 mutants of the vault, 13 killed; the survivor is equivalent (the paper says why) |
+| `baseline-l1-fees-2026-12-19.json` | L2 and L1 fee of every transaction in the two matched baseline runs, read back from the receipts. The L1 fee is at most 1,275 wei per paid call |
 | `baseline-bench-2026-11-09T140550.{json,log}`, `baseline-bench-2026-11-09T141612.{json,log}` | Matched baselines, 10 interleaved rounds each: plain x402, plaintext vault, confidential vault. Every attempt, its stages, gas and fee |
 | `escrow-v3-2026-11-09-bench-crashed.log` | Failed: the benchmark process crashed (Windows `0xC0000409`) after 19 paid calls and held its records in memory, so they were lost. Since then the benchmark writes each record as it is made |
 | `escrow-v3-2026-11-09-bench-run2.log`, `bench-v3-2026-11-09-run2.json` | 30 approved and 20 rejected calls, every outcome as expected |
 | `escrow-v3-2026-11-09-bench-run3.log`, `bench-2026-11-09T144203-0xdd45.json` | The same on a separate goal |
 | `enclave-v5-2026-11-09-signer-image-build.log` | Build and push of the signer image whose digest `services/signer/compose.yaml` pins |
+
+## 19 December 2026: a signer whose RPC lies
+
+Vault `0xdd45…5014` again, with the local signer. `tools/e2e/src/lying-rpc.ts` gives the production signer a proxy that
+rewrites chosen answers about the vault, and broadcasts every signature the lies obtain. No blocks were dropped, and the
+enclave was not involved.
+
+| Record | What it shows |
+| --- | --- |
+| `lying-rpc-2026-12-19-run2.{json,log}` | Six lies. Five got a signature, and the vault refused each in a mined transaction (`NotApproved` twice, `PaymentMismatch`, `UnknownSpend`, `GoalStillOpen`) with the payer's balance unchanged; the signer refused the sixth. Both controls passed |
+| `lying-rpc-2026-12-19-run1.{json,log}` | The first run, with the same outcomes. L4 is marked FAIL because the script expected `PaymentMismatch`; the vault reverts earlier, with `UnknownSpend`. Only that expectation was changed for run 2 |
 
 ## 6 and 9 November 2026: the vault-gated escrow
 
@@ -413,3 +425,16 @@ completed anyway.
 The signer ran with the local file key store, not a ROFL enclave — no replica was rented. That
 is immaterial here, since this campaign tests policy controls rather than key custody, but it
 means this run is not evidence for any claim about custody.
+
+## `live-search-2026-12-20.{json,log}`
+
+The whole binary search for an encrypted cap, live on Base Sepolia with real Inco evaluation, by `tools/e2e/src/live-search.ts`.
+Goal 15 on vault `0xdd450306ca3905612a96Ff92aDbee23B48385014` (the 9 November deployment, same code as `0x466A…DFd5` apart from
+constants that depend on addresses; the later vault could not open a goal because its enclave was no longer rented). Budget 0.20 USDC,
+cap 0.137391, one purchase, 30 attempts, range 0 to 10 USDC. The cap was found exactly after 23 questions in 55 transactions, all
+successful. The first to the last question's transactions took 362 s on chain; the record's 388 s includes the script's final checks. Eight approvals, 1.018889 USDC in total, each refunded before the next question; afterwards one purchase
+and 7 attempts were left. Nothing was signed for payment or paid. The signer ran locally, which matters only for opening the goal.
+
+`tools/e2e/src/check-live-search.ts` rebuilds the search from transaction receipts alone and needs no keys. On 20 December it gave the
+same result through two RPCs (sepolia.base.org and publicnode): 23 requests, 8 approvals, each refunded before the next request,
+0.137391 approved and 0.137392 refused.

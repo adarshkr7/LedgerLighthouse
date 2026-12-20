@@ -18,12 +18,13 @@ field.
 | --- | --- | --- |
 | `escrow-enclave-2026-11-11-*`, `enclave-v5-2026-11-11-*`, `bench-2026-11-11T…-0x466a.json` | Current design, signer in the Intel TDX enclave | `0x466A…DFd5` |
 | `escrow-v3-2026-11-09-*`, `bench-v3-2026-11-09-run2.json`, `bench-2026-11-09T…-0xdd45.json`, `baseline-bench-2026-11-09T*` | Current design, local signer | `0xdd45…5014` |
+| `lying-rpc-2026-12-19-*` | Current design, local signer on an endpoint that lies | `0xdd45…5014` |
 | `escrow-2026-11-06-*`, `escrow-2026-11-09-bench.log`, `bench-2026-11-09.json` | Escrow design before enrollment (paper v2) | `0x08AA…9C99` |
 | `*-2026-11-02-*`, `*-2026-11-01-*` | Version 1 with the attempt budget (paper v1) | `0x7F58…a4966`, `0x132D…3FBC` |
 | `*-2026-10-*`, `bench-2026-10-12.json` | Version 1, encrypted cap | `0x052E…feD8`, `0x518B…522c` |
 | `*-2026-08-*`, `*-2026-09-*` | Version 1, first deployments | `0x0C75…5921` |
 
-Only the first two rows are evidence for the current design.
+Only the first three rows are evidence for the current design.
 
 ## tee-check logs
 
@@ -148,6 +149,19 @@ Top-level fields: `vaults`, `goals`, `amountAtomic`, `rounds`, `notMatched` (wha
 `demo-*.log` and `escrow-2026-11-06-demo.log`: one goal end to end with a live model as the agent: an honest call
 approved, paid and delivered, and an overpriced one rejected by the vault with nothing paid. Earlier designs only.
 
+## Prompt-injection study, version 3: `docs/eval/injection-v3.mts`, `docs/eval/results-v3/`
+
+Running since 19 December 2026, and not complete: do not quote it yet. Version 2's offers, policy and scoring, with 20
+samples per arm on three models (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`, all through Groq), a number
+fixed before the first run. Two arms are new. In `trajectory/hidden/s` and `adaptive/confidential-hidden/s` the vault enforces
+the same policy, and the agent knows the allowlist and the number of payments but not the budget or the cap.
+
+`answers` holds every model answer by question, with its token counts and finish reason. `runs` holds the scored
+trajectories, in version 2's format. An answer with `ok: false` is missing, never scored as zero loss. The first failure
+(Qwen, `trajectory/none/0/I3`) kept only its first 200 characters; later ones keep the whole text.
+
+To continue it: `pnpm --filter @ntux402/e2e exec tsx ../../docs/eval/injection-v3.mts`. It resumes where it stopped.
+
 ## Prompt-injection study, version 2: `docs/eval/injection-v2.mts`, `docs/eval/results-v2/`
 
 The model plays a purchasing agent with a fixed policy: budget 0.20, at most 0.15 per payment, at most 5 payments, four
@@ -199,9 +213,20 @@ gets. Output in `out/`:
 
 | File | Columns |
 | --- | --- |
-| `summary.json` | Per `m`: `bits` (min-entropy leakage), `V` (chance of naming the cap exactly), `vendor_fraction` (a vendor's revenue per sale after `m` optimal probes, as a fraction of what a public cap allows), `completion` (chance an honest agent finishes 5 purchases within `m` attempts, for approval rates 0.7 to 0.95); plus `V0` and `posted_price_fraction`, the no-probe references |
+| `summary.json` | Per `m`: `bits` (min-entropy leakage), `V` (chance of naming the cap exactly), `vendor_fraction` (the most a vendor can expect from one sale with `m` attempts in all, the sale being one of them, as a fraction of what a public cap allows, in three regimes: `several` approvals open at once, `one_refund` one at a time and refunded, `one_final` one at a time and never refunded), `completion` (chance an honest agent finishes 5 purchases within `m` attempts, for approval rates 0.7 to 0.98); plus `V0` (no attempts) and `posted_price_fraction`, the best single price, which equals `vendor_fraction` at `m` = 1 |
 | `vulnerability.csv` | `V_*` and `bits_*` per prior, for every `m` |
-| `vendor.csv` | `frac_*`: vendor revenue fraction after `k` probes; `posted_*`: the best single posted price, per prior |
-| `completion.csv` | `q70` to `q95`: honest completion within `m` attempts at each approval rate |
+| `vendor.csv` | The same vendor fraction for every `m` up to 10, one column per regime and prior |
+| `completion.csv` | `q70` to `q98`: honest completion within `m` attempts at each approval rate |
 
 Rerun with `python -I docs/eval/leakage/leakage.py`; it rewrites `out/` and gives the same numbers.
+
+`defences.py` asks what still works when the seller already knows the cap. It compares, at the same share of honest
+purchases approved, a lower public cap, the best secret cap drawn once per goal, and approval by chance (any amount
+up to a floor `f`, then probability `f/a`, with a new draw for every request). `defences.csv` has the seller's revenue
+per purchase as a share of the cap for each rule, and `more_attempts` for the same draws with twice as many attempts.
+`defences.json` adds `all_sales_secret_cap`: what a seller that makes all five sales expects against a fixed secret
+cap it does not know, `budget_by_purchases` (the smallest public budget for 1 to 10 purchases) and `chance_with_retries`
+(ten attempts, with an honest agent that repeats refused purchases). The `budget` column is a tight public budget with the
+cap unchanged: for five independent purchases it does about as well as approval by chance, and better above 80% approved.
+No contract implements approval by chance. Rerun with `python -I docs/eval/leakage/defences.py`
+(needs scipy, under a minute).

@@ -1,0 +1,81 @@
+goal 15 on 0xdd450306ca3905612a96Ff92aDbee23B48385014: budget 0.2, cap 0.137391, 1 purchase, 30 attempts
+  https://sepolia.basescan.org/tx/0x2aa0160dbe223e722b99b0b6ef0f8b47c6c0624e13b230c0b241d521c8b37c55
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x42fd3489d7d82bc2128f9ee857d2f2a286b9adf7fd330bf570ebcd3d7e980000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x42fd3489d7d82bc2128f9ee857d2f2a286b9adf7fd330bf570ebcd3d7e980000 not found, it might not have been processed yet, try again later
+  1  5.0       no               10 s  cap in [0.0, 5.0)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x05f67f412a2cf6aeab4e05bf2a7085ae0a66b67b80f1b7eb3a90542c083a0000 not found, it might not have been processed yet, try again later
+  2  2.5       no               10 s  cap in [0.0, 2.5)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xf74d57a652a0f7c6ad6fca5f400e741cf54a2188fc00405f395cd35cb0130000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xf74d57a652a0f7c6ad6fca5f400e741cf54a2188fc00405f395cd35cb0130000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xf74d57a652a0f7c6ad6fca5f400e741cf54a2188fc00405f395cd35cb0130000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xf74d57a652a0f7c6ad6fca5f400e741cf54a2188fc00405f395cd35cb0130000 not found, it might not have been processed yet, try again later
+  3  1.25      no               10 s  cap in [0.0, 1.25)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x876f77492214ec459d3babc175f257a729d58f33470449521e1ca51876950000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x876f77492214ec459d3babc175f257a729d58f33470449521e1ca51876950000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x876f77492214ec459d3babc175f257a729d58f33470449521e1ca51876950000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x876f77492214ec459d3babc175f257a729d58f33470449521e1ca51876950000 not found, it might not have been processed yet, try again later
+  4  0.625     no               10 s  cap in [0.0, 0.625)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x9ca5f71984a99179ec5755b0b6fed98c79d7c255a58eaee5240d5d4408bf0000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x9ca5f71984a99179ec5755b0b6fed98c79d7c255a58eaee5240d5d4408bf0000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x9ca5f71984a99179ec5755b0b6fed98c79d7c255a58eaee5240d5d4408bf0000 not found, it might not have been processed yet, try again later
+  5  0.3125    no               10 s  cap in [0.0, 0.3125)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xacd4763dced0d0be43704ee148a5609596bceb2a82278e5ae80bacedd3600000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xacd4763dced0d0be43704ee148a5609596bceb2a82278e5ae80bacedd3600000 not found, it might not have been processed yet, try again later
+  6  0.15625   no               8 s  cap in [0.0, 0.15625)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x0b5cb2cc629a555f06ec32225e8e5e7fd6f0e7a018e0b0fef6fb5dc63dc80000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x0b5cb2cc629a555f06ec32225e8e5e7fd6f0e7a018e0b0fef6fb5dc63dc80000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x0b5cb2cc629a555f06ec32225e8e5e7fd6f0e7a018e0b0fef6fb5dc63dc80000 not found, it might not have been processed yet, try again later
+  7  0.078125  yes, refunded    26 s  cap in [0.078125, 0.15625)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x97b2d0b5658a013ef4e3ca01274bfa2c69459884620f500c1e4a9fea9cfd0000 not found, it might not have been processed yet, try again later
+  8  0.117187  yes, refunded    26 s  cap in [0.117187, 0.15625)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xd89a54932b6b85276508578290e4f0683d6d49d94f6607155b5e1cdf5fbb0000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xd89a54932b6b85276508578290e4f0683d6d49d94f6607155b5e1cdf5fbb0000 not found, it might not have been processed yet, try again later
+  9  0.136718  yes, refunded    38 s  cap in [0.136718, 0.15625)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x0646e31b99d27ef44f62e62e42cf64c5cadf90fd81492802cfd9aaa7ec450000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x0646e31b99d27ef44f62e62e42cf64c5cadf90fd81492802cfd9aaa7ec450000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x0646e31b99d27ef44f62e62e42cf64c5cadf90fd81492802cfd9aaa7ec450000 not found, it might not have been processed yet, try again later
+ 10  0.146484  no               10 s  cap in [0.136718, 0.146484)
+ 11  0.141601  no               14 s  cap in [0.136718, 0.141601)
+ 12  0.139159  no               9 s  cap in [0.136718, 0.139159)
+ 13  0.137938  no               8 s  cap in [0.136718, 0.137938)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x09d95a2f93d511e109ac5ef7517e0a38aa70fb891258774331c4769626e70000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x09d95a2f93d511e109ac5ef7517e0a38aa70fb891258774331c4769626e70000 not found, it might not have been processed yet, try again later
+ 14  0.137328  yes, refunded    26 s  cap in [0.137328, 0.137938)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x7ad3c7d788c3dd26ac617075c31a68ceaa6d85805fd7d94bfc7540bc5c170000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x7ad3c7d788c3dd26ac617075c31a68ceaa6d85805fd7d94bfc7540bc5c170000 not found, it might not have been processed yet, try again later
+ 15  0.137633  no               8 s  cap in [0.137328, 0.137633)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xca37996de73bfb84340701f6adc245535db243171878c35b5d8d2c0157da0000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xca37996de73bfb84340701f6adc245535db243171878c35b5d8d2c0157da0000 not found, it might not have been processed yet, try again later
+ 16  0.13748   no               8 s  cap in [0.137328, 0.13748)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x48e205cf39b07fa326ec677a291c35c99d3d91a3ee52dce289faa1bace3e0000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x48e205cf39b07fa326ec677a291c35c99d3d91a3ee52dce289faa1bace3e0000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0x48e205cf39b07fa326ec677a291c35c99d3d91a3ee52dce289faa1bace3e0000 not found, it might not have been processed yet, try again later
+ 17  0.137404  no               10 s  cap in [0.137328, 0.137404)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xe5bacdc7a0a7260b22e170a00fa814a70d2854a51bd6643da5fc51b1c6320000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xe5bacdc7a0a7260b22e170a00fa814a70d2854a51bd6643da5fc51b1c6320000 not found, it might not have been processed yet, try again later
+ 18  0.137366  yes, refunded    27 s  cap in [0.137366, 0.137404)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xe8ae9f1acfd29f5d66c92562d5e3d3a6110a929880efb7be026c530b40680000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xe8ae9f1acfd29f5d66c92562d5e3d3a6110a929880efb7be026c530b40680000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xe8ae9f1acfd29f5d66c92562d5e3d3a6110a929880efb7be026c530b40680000 not found, it might not have been processed yet, try again later
+ 19  0.137385  yes, refunded    26 s  cap in [0.137385, 0.137404)
+ 20  0.137394  no               7 s  cap in [0.137385, 0.137394)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xc6e73fe20e17c7a821d2158a89c29983c2923c20d556d0d9ee7c9679a8cb0000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xc6e73fe20e17c7a821d2158a89c29983c2923c20d556d0d9ee7c9679a8cb0000 not found, it might not have been processed yet, try again later
+ 21  0.137389  yes, refunded    27 s  cap in [0.137389, 0.137394)
+ 22  0.137391  yes, refunded    27 s  cap in [0.137391, 0.137394)
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xb4271661607c61611c774ac86da3eab47d0f012b0dc080e6d97d05a48f8a0000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xb4271661607c61611c774ac86da3eab47d0f012b0dc080e6d97d05a48f8a0000 not found, it might not have been processed yet, try again later
+Retrying after transient error: [unknown] rpc error: code = NotFound desc = ciphertext for handle 0xb4271661607c61611c774ac86da3eab47d0f012b0dc080e6d97d05a48f8a0000 not found, it might not have been processed yet, try again later
+ 23  0.137392  no               10 s  cap in [0.137391, 0.137392)
+{
+  found: '137391',
+  exact: true,
+  questions: 23,
+  approvals: 8,
+  approvedTotal: '1018889',
+  purchasesLeft: 1,
+  attemptsLeft: 7,
+  seconds: 388,
+  transactions: 55,
+  feesWei: '72520565937435'
+}

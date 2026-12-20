@@ -1,17 +1,180 @@
 {
-  "support": "caps of 0.01 to 10.00 USDC in cents (1000 values); vendor DP on a 5-cent grid",
+  "support": "caps of 0.01 to 10.00 USDC in cents (1000 values), every quantity on this grid",
   "n_calls": 5,
   "posted_price_fraction": {
-    "uniform": 0.502,
-    "loguniform": 0.366,
-    "round": 0.366
+    "uniform": 0.5,
+    "loguniform": 0.369,
+    "round": 0.367
   },
+  "round_values_cents": [
+    5,
+    10,
+    20,
+    25,
+    50,
+    75,
+    100,
+    150,
+    200,
+    250,
+    300,
+    500,
+    1000
+  ],
   "V0": {
     "uniform": 0.001,
     "loguniform": 0.13359,
     "round": 0.06186
   },
   "rows": [
+    {
+      "m": 1,
+      "bits": {
+        "uniform": 1.0,
+        "loguniform": 0.58,
+        "round": 0.95
+      },
+      "V": {
+        "uniform": 0.002,
+        "loguniform": 0.2004,
+        "round": 0.1197
+      },
+      "vendor_fraction": {
+        "several": {
+          "uniform": 0.5,
+          "loguniform": 0.369,
+          "round": 0.367
+        },
+        "one_refund": {
+          "uniform": 0.5,
+          "loguniform": 0.369,
+          "round": 0.367
+        },
+        "one_final": {
+          "uniform": 0.5,
+          "loguniform": 0.369,
+          "round": 0.367
+        }
+      },
+      "completion": {
+        "q70": 0.0,
+        "q80": 0.0,
+        "q90": 0.0,
+        "q95": 0.0,
+        "q98": 0.0
+      }
+    },
+    {
+      "m": 2,
+      "bits": {
+        "uniform": 2.0,
+        "loguniform": 1.06,
+        "round": 1.9
+      },
+      "V": {
+        "uniform": 0.004,
+        "loguniform": 0.2783,
+        "round": 0.231
+      },
+      "vendor_fraction": {
+        "several": {
+          "uniform": 0.751,
+          "loguniform": 0.627,
+          "round": 0.728
+        },
+        "one_refund": {
+          "uniform": 0.667,
+          "loguniform": 0.533,
+          "round": 0.595
+        },
+        "one_final": {
+          "uniform": 0.667,
+          "loguniform": 0.533,
+          "round": 0.595
+        }
+      },
+      "completion": {
+        "q70": 0.0,
+        "q80": 0.0,
+        "q90": 0.0,
+        "q95": 0.0,
+        "q98": 0.0
+      }
+    },
+    {
+      "m": 3,
+      "bits": {
+        "uniform": 3.0,
+        "loguniform": 1.44,
+        "round": 2.86
+      },
+      "V": {
+        "uniform": 0.008,
+        "loguniform": 0.3631,
+        "round": 0.4484
+      },
+      "vendor_fraction": {
+        "several": {
+          "uniform": 0.876,
+          "loguniform": 0.792,
+          "round": 0.899
+        },
+        "one_refund": {
+          "uniform": 0.801,
+          "loguniform": 0.69,
+          "round": 0.809
+        },
+        "one_final": {
+          "uniform": 0.751,
+          "loguniform": 0.627,
+          "round": 0.728
+        }
+      },
+      "completion": {
+        "q70": 0.0,
+        "q80": 0.0,
+        "q90": 0.0,
+        "q95": 0.0,
+        "q98": 0.0
+      }
+    },
+    {
+      "m": 4,
+      "bits": {
+        "uniform": 4.0,
+        "loguniform": 1.76,
+        "round": 3.68
+      },
+      "V": {
+        "uniform": 0.016,
+        "loguniform": 0.4516,
+        "round": 0.7917
+      },
+      "vendor_fraction": {
+        "several": {
+          "uniform": 0.938,
+          "loguniform": 0.89,
+          "round": 0.971
+        },
+        "one_refund": {
+          "uniform": 0.89,
+          "loguniform": 0.813,
+          "round": 0.916
+        },
+        "one_final": {
+          "uniform": 0.801,
+          "loguniform": 0.69,
+          "round": 0.809
+        }
+      },
+      "completion": {
+        "q70": 0.0,
+        "q80": 0.0,
+        "q90": 0.0,
+        "q95": 0.0,
+        "q98": 0.0
+      }
+    },
     {
       "m": 5,
       "bits": {
@@ -25,15 +188,28 @@
         "round": 0.8521
       },
       "vendor_fraction": {
-        "uniform": 0.974,
-        "loguniform": 0.959,
-        "round": 0.99
+        "several": {
+          "uniform": 0.97,
+          "loguniform": 0.945,
+          "round": 0.987
+        },
+        "one_refund": {
+          "uniform": 0.942,
+          "loguniform": 0.896,
+          "round": 0.973
+        },
+        "one_final": {
+          "uniform": 0.834,
+          "loguniform": 0.734,
+          "round": 0.856
+        }
       },
       "completion": {
         "q70": 0.168,
         "q80": 0.328,
         "q90": 0.59,
-        "q95": 0.774
+        "q95": 0.774,
+        "q98": 0.904
       }
     },
     {
@@ -49,15 +225,28 @@
         "round": 0.9167
       },
       "vendor_fraction": {
-        "uniform": 0.996,
-        "loguniform": 0.997,
-        "round": 0.999
+        "several": {
+          "uniform": 0.993,
+          "loguniform": 0.989,
+          "round": 0.997
+        },
+        "one_refund": {
+          "uniform": 0.986,
+          "loguniform": 0.974,
+          "round": 0.994
+        },
+        "one_final": {
+          "uniform": 0.876,
+          "loguniform": 0.792,
+          "round": 0.899
+        }
       },
       "completion": {
         "q70": 0.647,
         "q80": 0.852,
         "q90": 0.974,
-        "q95": 0.996
+        "q95": 0.996,
+        "q98": 1.0
       }
     },
     {
@@ -73,63 +262,28 @@
         "round": 1.0
       },
       "vendor_fraction": {
-        "uniform": 1.0,
-        "loguniform": 1.0,
-        "round": 1.0
+        "several": {
+          "uniform": 1.0,
+          "loguniform": 1.0,
+          "round": 1.0
+        },
+        "one_refund": {
+          "uniform": 0.999,
+          "loguniform": 0.999,
+          "round": 1.0
+        },
+        "one_final": {
+          "uniform": 0.91,
+          "loguniform": 0.844,
+          "round": 0.944
+        }
       },
       "completion": {
         "q70": 0.953,
         "q80": 0.994,
         "q90": 1.0,
-        "q95": 1.0
-      }
-    },
-    {
-      "m": 15,
-      "bits": {
-        "uniform": 9.97,
-        "loguniform": 2.9,
-        "round": 4.01
-      },
-      "V": {
-        "uniform": 1.0,
-        "loguniform": 1.0,
-        "round": 1.0
-      },
-      "vendor_fraction": {
-        "uniform": 1.0,
-        "loguniform": 1.0,
-        "round": 1.0
-      },
-      "completion": {
-        "q70": 0.999,
-        "q80": 1.0,
-        "q90": 1.0,
-        "q95": 1.0
-      }
-    },
-    {
-      "m": 20,
-      "bits": {
-        "uniform": 9.97,
-        "loguniform": 2.9,
-        "round": 4.01
-      },
-      "V": {
-        "uniform": 1.0,
-        "loguniform": 1.0,
-        "round": 1.0
-      },
-      "vendor_fraction": {
-        "uniform": 1.0,
-        "loguniform": 1.0,
-        "round": 1.0
-      },
-      "completion": {
-        "q70": 1.0,
-        "q80": 1.0,
-        "q90": 1.0,
-        "q95": 1.0
+        "q95": 1.0,
+        "q98": 1.0
       }
     }
   ]

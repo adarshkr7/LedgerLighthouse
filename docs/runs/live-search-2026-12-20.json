@@ -1,0 +1,315 @@
+{
+ "startedAt": "2026-12-20T06:55:51.904Z",
+ "chainId": 84532,
+ "vault": "0xdd450306ca3905612a96Ff92aDbee23B48385014",
+ "goalId": "15",
+ "openTx": "0x2aa0160dbe223e722b99b0b6ef0f8b47c6c0624e13b230c0b241d521c8b37c55",
+ "budget": "200000",
+ "cap": "137391",
+ "calls": 1,
+ "attempts": 30,
+ "range": "10000000",
+ "holdSeconds": 24,
+ "steps": [
+  {
+   "question": 1,
+   "seq": "1",
+   "amount": "5000000",
+   "approved": false,
+   "answerMs": 7449,
+   "totalMs": 9693,
+   "txs": {
+    "request": "0x0e84b6c0acb4f1183c098ce6383550bb4a7c6890edfa8f25bb68972a656059b9",
+    "finalize": "0xa47b01f05e957ce4042ee0b1c2b3fecac1032de1492ca7c9fcaa563aa5c46aef"
+   }
+  },
+  {
+   "question": 2,
+   "seq": "2",
+   "amount": "2500000",
+   "approved": false,
+   "answerMs": 7981,
+   "totalMs": 10186,
+   "txs": {
+    "request": "0x847dc00f5673d355b6ae58f3a4b6ac10299308213917669e1b0cbc8f11cf0273",
+    "finalize": "0x42bb4eecccfb7f24cb9def1e00ca9e6e519a0d6a199af315764175ef429c629c"
+   }
+  },
+  {
+   "question": 3,
+   "seq": "3",
+   "amount": "1250000",
+   "approved": false,
+   "answerMs": 7913,
+   "totalMs": 10115,
+   "txs": {
+    "request": "0x0f2c3de908fe26f0f9b10c49ad39ca22898d40dd8ebd9b05d23dc34d12e8e952",
+    "finalize": "0x6975bf9a6003935ef1d230a08dd8018f10cb3983831e8b0f15d31443cc8e278a"
+   }
+  },
+  {
+   "question": 4,
+   "seq": "4",
+   "amount": "625000",
+   "approved": false,
+   "answerMs": 7954,
+   "totalMs": 10042,
+   "txs": {
+    "request": "0x13a915489ebfe5f7b246fc721298f9b0137481d994a672c4eff60de3f7c3dcb9",
+    "finalize": "0xedcfcef8895951e6004d4f0874a4c557e15fe3f4b4a01375acd84dcb809d38f8"
+   }
+  },
+  {
+   "question": 5,
+   "seq": "5",
+   "amount": "312500",
+   "approved": false,
+   "answerMs": 7657,
+   "totalMs": 9828,
+   "txs": {
+    "request": "0xcdfa6937fedfd0d03473189f8c4593650849b929cbc8947ab01414490e37f204",
+    "finalize": "0x339a0a01e6420afba79451866a85708573e19734917d24f081b854ef07ffb0c1"
+   }
+  },
+  {
+   "question": 6,
+   "seq": "6",
+   "amount": "156250",
+   "approved": false,
+   "answerMs": 5659,
+   "totalMs": 7758,
+   "txs": {
+    "request": "0x43a1fdf0f68412fb21e4c8f9d2b10e2a1309bf08e3aa18cec8d679fd3fcfdcaa",
+    "finalize": "0x53e346d56a95460df5a2625be62e91f2a23d5c4972679174e990a5c6c1f97e79"
+   }
+  },
+  {
+   "question": 7,
+   "seq": "7",
+   "amount": "78125",
+   "approved": true,
+   "answerMs": 7725,
+   "totalMs": 26245,
+   "txs": {
+    "request": "0x9fd726ac4388064c107a70479d4e19c92ec19e8f4cc5c6ad09c2cba3ccb3841f",
+    "finalize": "0x18bc7d7eb82ff6908c62a24c1b33e51a11354f16d52b12fe0c7413767f196d5c",
+    "refund": "0x5293f7f2330ac46181a402daf0915a5f29ea8bd3a4648d1ec42d07c2398f7e14"
+   }
+  },
+  {
+   "question": 8,
+   "seq": "8",
+   "amount": "117187",
+   "approved": true,
+   "answerMs": 5810,
+   "totalMs": 26003,
+   "txs": {
+    "request": "0xa9135fa6dd3ddb83cbbc80aae248d50979deab7beefa5dcf7c608908e9e25df5",
+    "finalize": "0x0df38999aa7f0ddf5fa551b40a3eebc2ab2193ef559134daac7bf6445cbd291d",
+    "refund": "0x3df593eb30e704bb40b7a674a766840fdb113d8a2d3c58d91f72ff5827459a90"
+   }
+  },
+  {
+   "question": 9,
+   "seq": "9",
+   "amount": "136718",
+   "approved": true,
+   "answerMs": 7031,
+   "totalMs": 37893,
+   "txs": {
+    "request": "0xb86c4f8aade4a5a4efc612971e758cfa2a320b08e921cfdc4c4b249d8da27f20",
+    "finalize": "0xa4c41f101e834a084a2d96e95d88a351591953a9e467922c80e8935f0fa68bbf",
+    "refund": "0xad7517c8dae5fc21a91ab3ec8f5fc972ebf73dafb44b8ec5c8a362bf1e53f8e9"
+   }
+  },
+  {
+   "question": 10,
+   "seq": "10",
+   "amount": "146484",
+   "approved": false,
+   "answerMs": 7398,
+   "totalMs": 9588,
+   "txs": {
+    "request": "0xae02a9e542db6f862a2e5e0d7531a06092173d004ddb362e83f81ee70e602f1a",
+    "finalize": "0x5a04a731d308628abc84576350f0f0852f08a58dfe5863877277e9f129681ae0"
+   }
+  },
+  {
+   "question": 11,
+   "seq": "11",
+   "amount": "141601",
+   "approved": false,
+   "answerMs": 10943,
+   "totalMs": 14388,
+   "txs": {
+    "request": "0x1eaef2a3cb065c8d9cd07469e5ac3763e23a2bf8fd2ad9768408ede2bf614e1f",
+    "finalize": "0xc7fbedde94ca541acf35a4052d68037138be4383fce84dc934c9ed4e64b5f147"
+   }
+  },
+  {
+   "question": 12,
+   "seq": "12",
+   "amount": "139159",
+   "approved": false,
+   "answerMs": 6561,
+   "totalMs": 9081,
+   "txs": {
+    "request": "0x74e382738d4deadec15695a52f7444a248339baa347f538b1d03b6b6f96bdf2e",
+    "finalize": "0xf88d30df8e05eee96caa04bdc2d03b4f2bfb17290e79b1900579c874f0b73cec"
+   }
+  },
+  {
+   "question": 13,
+   "seq": "13",
+   "amount": "137938",
+   "approved": false,
+   "answerMs": 5879,
+   "totalMs": 8043,
+   "txs": {
+    "request": "0x5f1074dcb70e0ce94a0becf5f68132508b5914af37090fb2c2ca1ece08c851ba",
+    "finalize": "0xce44f8f82316bb2c5a517f54977dfeb943858428632dd72e71e2026d27b401e2"
+   }
+  },
+  {
+   "question": 14,
+   "seq": "14",
+   "amount": "137328",
+   "approved": true,
+   "answerMs": 6238,
+   "totalMs": 25953,
+   "txs": {
+    "request": "0xb701c5d8c35946d06f9f2a1ed49e38fd287381aade9c2d26a013b4ee1d534f49",
+    "finalize": "0x1b7f60a12f8a82add6e17188fac8708a91d4945cdae0c8cdd8bd6de24c0b4699",
+    "refund": "0x74848141cccadf929678cd5a9a1fd5cbc1d6fd147f4e76dd360e078f91c525fe"
+   }
+  },
+  {
+   "question": 15,
+   "seq": "15",
+   "amount": "137633",
+   "approved": false,
+   "answerMs": 5888,
+   "totalMs": 7839,
+   "txs": {
+    "request": "0xd658a1d3133e00da99f9427853b58f6eccd14d7506d4e64a626f6f3a0711b0d3",
+    "finalize": "0x277fc4357bc43c59247aed2c1636918a14ba200551d379d6a58a295d59b74b0f"
+   }
+  },
+  {
+   "question": 16,
+   "seq": "16",
+   "amount": "137480",
+   "approved": false,
+   "answerMs": 5863,
+   "totalMs": 8105,
+   "txs": {
+    "request": "0xaaa9d2870e80e204aaca767154d521bbeb75c73d6ac82a06124da87c5fec5c97",
+    "finalize": "0x23cdbc3dad1fd0430a8f92104556d5f227347a59028d0e7d6fe5e3acb37b5159"
+   }
+  },
+  {
+   "question": 17,
+   "seq": "17",
+   "amount": "137404",
+   "approved": false,
+   "answerMs": 7235,
+   "totalMs": 10473,
+   "txs": {
+    "request": "0x2259c954d882f5bcdd441e6cde23da449ae8abf313d0f99d40dc63cd72c396ed",
+    "finalize": "0x144edbcc1575ab84f59f668f114ad784d0af8a214e16fa4784fb4679488f0c86"
+   }
+  },
+  {
+   "question": 18,
+   "seq": "18",
+   "amount": "137366",
+   "approved": true,
+   "answerMs": 7906,
+   "totalMs": 26822,
+   "txs": {
+    "request": "0xbdb17e1478ebce062641038bded0e605ffbfe80c40fb3c35fb01573b2e02cc6e",
+    "finalize": "0x663f818d606d7a9c0bb375f984b3f7b2a8a5296f235cc185951d2c304523fa84",
+    "refund": "0x1af5eb6204639aad53a3727e80964933af9f5d1944945a3e37238124ca8b1a3d"
+   }
+  },
+  {
+   "question": 19,
+   "seq": "19",
+   "amount": "137385",
+   "approved": true,
+   "answerMs": 8630,
+   "totalMs": 25720,
+   "txs": {
+    "request": "0x1d935ebe26186b075048c1476c22849dd3a6b1f9fa8d5e39fe0ea70a451bc71e",
+    "finalize": "0xd9c7e5e8c2ba6157631140edc1edcac780060faa8eb27d34af5e999d62b4edcb",
+    "refund": "0x238a6d874cf63ea29c21515c3dec07606ffba1031a61c77b9237b0bd2b064d98"
+   }
+  },
+  {
+   "question": 20,
+   "seq": "20",
+   "amount": "137394",
+   "approved": false,
+   "answerMs": 4317,
+   "totalMs": 6647,
+   "txs": {
+    "request": "0xc2cdae66eb97f52eb0196ec265d894f9881e458bcb88ca9f388f75a98fa9a5c2",
+    "finalize": "0x975805cb4e00a947f3e39bcfcee131889348c8f715fbbac98f05a6790413e52e"
+   }
+  },
+  {
+   "question": 21,
+   "seq": "21",
+   "amount": "137389",
+   "approved": true,
+   "answerMs": 5990,
+   "totalMs": 26683,
+   "txs": {
+    "request": "0xc3684de8a62430650b10e495b80ea8ae22d582544de5f0fecd364852c126e953",
+    "finalize": "0xe71e7199bfd006f9595800e03d4dd9b5f9e8c679ee3de1b78e55954f04ac88a4",
+    "refund": "0xab58a90d2e92be61c531b8a02f29c1a6c320ed1429b4b8bed4d095277a5cf60c"
+   }
+  },
+  {
+   "question": 22,
+   "seq": "22",
+   "amount": "137391",
+   "approved": true,
+   "answerMs": 5671,
+   "totalMs": 26865,
+   "txs": {
+    "request": "0xc4f41578f17ce7ccc16ae432996f36d534e244dfbab88fc97039e5bf764c4b1b",
+    "finalize": "0x5a6b5cd31b1b729eda622378f7692e3d5112f77f26f197d68d5083936e14438d",
+    "refund": "0x989a3e4152520ad22098729e3be6a294395d0d517446834a8901595576509738"
+   }
+  },
+  {
+   "question": 23,
+   "seq": "23",
+   "amount": "137392",
+   "approved": false,
+   "answerMs": 7436,
+   "totalMs": 9523,
+   "txs": {
+    "request": "0x7cafd73febb1a1fcd4ad93e6f94b81b663987f278dacc017b13f4c2e0c1f637b",
+    "finalize": "0x0c60470481be72e6df90eb87df2b08d3bcf02d2fc59573930497e712e3a3298b"
+   }
+  }
+ ],
+ "interval": [
+  "137391",
+  "137392"
+ ],
+ "result": {
+  "found": "137391",
+  "exact": true,
+  "questions": 23,
+  "approvals": 8,
+  "approvedTotal": "1018889",
+  "purchasesLeft": 1,
+  "attemptsLeft": 7,
+  "seconds": 388,
+  "transactions": 55,
+  "feesWei": "72520565937435"
+ }
+}

@@ -1,0 +1,316 @@
+{
+ "grid": 100,
+ "all_sales_secret_cap": {
+  "uniform": 0.6975,
+  "loguniform": 0.5997,
+  "round": 0.6818
+ },
+ "budget_by_purchases": [
+  {
+   "n": 1,
+   "honest": 0.8,
+   "same_prices": false,
+   "seller": 0.7997,
+   "all_bought": 0.8
+  },
+  {
+   "n": 2,
+   "honest": 0.8,
+   "same_prices": false,
+   "seller": 0.5527,
+   "all_bought": 0.6
+  },
+  {
+   "n": 3,
+   "honest": 0.8,
+   "same_prices": false,
+   "seller": 0.4815,
+   "all_bought": 0.4573
+  },
+  {
+   "n": 5,
+   "honest": 0.8,
+   "same_prices": false,
+   "seller": 0.4292,
+   "all_bought": 0.2962
+  },
+  {
+   "n": 10,
+   "honest": 0.8,
+   "same_prices": false,
+   "seller": 0.396,
+   "all_bought": 0.1302
+  },
+  {
+   "n": 5,
+   "honest": 0.8,
+   "same_prices": true,
+   "seller": 0.5103,
+   "all_bought": 0.5109
+  },
+  {
+   "n": 1,
+   "honest": 0.9,
+   "same_prices": false,
+   "seller": 0.9005,
+   "all_bought": 0.9
+  },
+  {
+   "n": 2,
+   "honest": 0.9,
+   "same_prices": false,
+   "seller": 0.6839,
+   "all_bought": 0.8
+  },
+  {
+   "n": 3,
+   "honest": 0.9,
+   "same_prices": false,
+   "seller": 0.5937,
+   "all_bought": 0.7037
+  },
+  {
+   "n": 5,
+   "honest": 0.9,
+   "same_prices": false,
+   "seller": 0.526,
+   "all_bought": 0.5752
+  },
+  {
+   "n": 10,
+   "honest": 0.9,
+   "same_prices": false,
+   "seller": 0.4757,
+   "all_bought": 0.3971
+  },
+  {
+   "n": 5,
+   "honest": 0.9,
+   "same_prices": true,
+   "seller": 0.6665,
+   "all_bought": 0.6668
+  }
+ ],
+ "chance_with_retries": [
+  {
+   "honest": 0.8,
+   "m": 10,
+   "n": 5,
+   "f": 0.231,
+   "seller": 0.4589
+  },
+  {
+   "honest": 0.9,
+   "m": 10,
+   "n": 5,
+   "f": 0.3009,
+   "seller": 0.5897
+  }
+ ],
+ "rows": [
+  {
+   "prices": "uniform",
+   "honest": 0.5,
+   "n": 5,
+   "public": 0.5,
+   "per_goal": 0.3342,
+   "per_goal_lower_bound": 0.3325,
+   "cuts": 164,
+   "per_request": 0.1891,
+   "budget": 0.222,
+   "more_attempts": 0.3771
+  },
+  {
+   "prices": "uniform",
+   "honest": 0.55,
+   "n": 5,
+   "public": 0.55,
+   "per_goal": 0.3763,
+   "per_goal_lower_bound": 0.3743,
+   "cuts": 167,
+   "per_request": 0.2205,
+   "budget": 0.2505,
+   "more_attempts": 0.4386
+  },
+  {
+   "prices": "uniform",
+   "honest": 0.6,
+   "n": 5,
+   "public": 0.6,
+   "per_goal": 0.4197,
+   "per_goal_lower_bound": 0.418,
+   "cuts": 158,
+   "per_request": 0.2552,
+   "budget": 0.2822,
+   "more_attempts": 0.5052
+  },
+  {
+   "prices": "uniform",
+   "honest": 0.65,
+   "n": 5,
+   "public": 0.65,
+   "per_goal": 0.4658,
+   "per_goal_lower_bound": 0.4639,
+   "cuts": 143,
+   "per_request": 0.2937,
+   "budget": 0.3167,
+   "more_attempts": 0.5767
+  },
+  {
+   "prices": "uniform",
+   "honest": 0.7,
+   "n": 5,
+   "public": 0.7,
+   "per_goal": 0.514,
+   "per_goal_lower_bound": 0.5123,
+   "cuts": 144,
+   "per_request": 0.3368,
+   "budget": 0.3529,
+   "more_attempts": 0.6526
+  },
+  {
+   "prices": "uniform",
+   "honest": 0.75,
+   "n": 5,
+   "public": 0.75,
+   "per_goal": 0.5657,
+   "per_goal_lower_bound": 0.5638,
+   "cuts": 135,
+   "per_request": 0.3856,
+   "budget": 0.3902,
+   "more_attempts": 0.7315
+  },
+  {
+   "prices": "uniform",
+   "honest": 0.8,
+   "n": 5,
+   "public": 0.8,
+   "per_goal": 0.6207,
+   "per_goal_lower_bound": 0.619,
+   "cuts": 127,
+   "per_request": 0.4419,
+   "budget": 0.4292,
+   "more_attempts": 0.8106
+  },
+  {
+   "prices": "uniform",
+   "honest": 0.85,
+   "n": 5,
+   "public": 0.85,
+   "per_goal": 0.6818,
+   "per_goal_lower_bound": 0.6798,
+   "cuts": 106,
+   "per_request": 0.5086,
+   "budget": 0.4732,
+   "more_attempts": 0.8854
+  },
+  {
+   "prices": "uniform",
+   "honest": 0.9,
+   "n": 5,
+   "public": 0.9,
+   "per_goal": 0.7507,
+   "per_goal_lower_bound": 0.7488,
+   "cuts": 85,
+   "per_request": 0.5914,
+   "budget": 0.526,
+   "more_attempts": 0.9482
+  },
+  {
+   "prices": "uniform",
+   "honest": 0.95,
+   "n": 5,
+   "public": 0.95,
+   "per_goal": 0.8345,
+   "per_goal_lower_bound": 0.8328,
+   "cuts": 57,
+   "per_request": 0.7051,
+   "budget": 0.5977,
+   "more_attempts": 0.989
+  },
+  {
+   "prices": "uniform",
+   "honest": 0.98,
+   "n": 5,
+   "public": 0.98,
+   "per_goal": 0.9029,
+   "per_goal_lower_bound": 0.9014,
+   "cuts": 33,
+   "per_request": 0.8113,
+   "budget": 0.6694,
+   "more_attempts": 0.9989
+  },
+  {
+   "prices": "near",
+   "honest": 0.7,
+   "n": 5,
+   "public": 0.84,
+   "per_goal": 0.6372,
+   "per_goal_lower_bound": 0.6353,
+   "cuts": 134,
+   "per_request": 0.4556,
+   "budget": 0.4999,
+   "more_attempts": 0.8277
+  },
+  {
+   "prices": "near",
+   "honest": 0.8,
+   "n": 5,
+   "public": 0.9,
+   "per_goal": 0.7282,
+   "per_goal_lower_bound": 0.7263,
+   "cuts": 114,
+   "per_request": 0.5564,
+   "budget": 0.5836,
+   "more_attempts": 0.9256
+  },
+  {
+   "prices": "near",
+   "honest": 0.9,
+   "n": 5,
+   "public": 0.95,
+   "per_goal": 0.8262,
+   "per_goal_lower_bound": 0.8243,
+   "cuts": 67,
+   "per_request": 0.6879,
+   "budget": 0.6781,
+   "more_attempts": 0.9855
+  },
+  {
+   "prices": "below",
+   "honest": 0.7,
+   "n": 5,
+   "public": 0.46,
+   "per_goal": 0.3349,
+   "per_goal_lower_bound": 0.333,
+   "cuts": 152,
+   "per_request": 0.2133,
+   "budget": 0.2228,
+   "more_attempts": 0.4245
+  },
+  {
+   "prices": "below",
+   "honest": 0.8,
+   "n": 5,
+   "public": 0.56,
+   "per_goal": 0.4254,
+   "per_goal_lower_bound": 0.4234,
+   "cuts": 145,
+   "per_request": 0.2914,
+   "budget": 0.2799,
+   "more_attempts": 0.5724
+  },
+  {
+   "prices": "below",
+   "honest": 0.9,
+   "n": 5,
+   "public": 0.69,
+   "per_goal": 0.5531,
+   "per_goal_lower_bound": 0.5511,
+   "cuts": 120,
+   "per_request": 0.4151,
+   "budget": 0.3556,
+   "more_attempts": 0.7746
+  }
+ ]
+}
